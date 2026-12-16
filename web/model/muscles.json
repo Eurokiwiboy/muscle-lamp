@@ -1,0 +1,3250 @@
+[
+ {
+  "node": "Lateral rectus (left)",
+  "blender": "Lateral rectus muscle.l",
+  "label": "Lateral rectus",
+  "side": "left",
+  "group": "other"
+ },
+ {
+  "node": "Lateral rectus (right)",
+  "blender": "Lateral rectus muscle.r",
+  "label": "Lateral rectus",
+  "side": "right",
+  "group": "other"
+ },
+ {
+  "node": "Superior oblique (left)",
+  "blender": "Superior oblique muscle.l",
+  "label": "Superior oblique",
+  "side": "left",
+  "group": "other"
+ },
+ {
+  "node": "Superior oblique (right)",
+  "blender": "Superior oblique muscle.r",
+  "label": "Superior oblique",
+  "side": "right",
+  "group": "other"
+ },
+ {
+  "node": "Inferior oblique (right)",
+  "blender": "Inferior oblique muscle.r",
+  "label": "Inferior oblique",
+  "side": "right",
+  "group": "other"
+ },
+ {
+  "node": "Inferior rectus (right)",
+  "blender": "Inferior rectus muscle.r",
+  "label": "Inferior rectus",
+  "side": "right",
+  "group": "other"
+ },
+ {
+  "node": "Levator palpebrae superioris (right)",
+  "blender": "Levator palpebrae superioris.r",
+  "label": "Levator palpebrae superioris",
+  "side": "right",
+  "group": "other"
+ },
+ {
+  "node": "Medial rectus (right)",
+  "blender": "Medial rectus muscle.r",
+  "label": "Medial rectus",
+  "side": "right",
+  "group": "other"
+ },
+ {
+  "node": "Superior rectus (right)",
+  "blender": "Superior rectus muscle.r",
+  "label": "Superior rectus",
+  "side": "right",
+  "group": "other"
+ },
+ {
+  "node": "Trochlea of superior oblique (right)",
+  "blender": "Trochlea of superior oblique muscle.r",
+  "label": "Trochlea of superior oblique",
+  "side": "right",
+  "group": "other"
+ },
+ {
+  "node": "Inferior oblique (left)",
+  "blender": "Inferior oblique muscle.l",
+  "label": "Inferior oblique",
+  "side": "left",
+  "group": "other"
+ },
+ {
+  "node": "Inferior rectus (left)",
+  "blender": "Inferior rectus muscle.l",
+  "label": "Inferior rectus",
+  "side": "left",
+  "group": "other"
+ },
+ {
+  "node": "Levator palpebrae superioris (left)",
+  "blender": "Levator palpebrae superioris.l",
+  "label": "Levator palpebrae superioris",
+  "side": "left",
+  "group": "other"
+ },
+ {
+  "node": "Medial rectus (left)",
+  "blender": "Medial rectus muscle.l",
+  "label": "Medial rectus",
+  "side": "left",
+  "group": "other"
+ },
+ {
+  "node": "Superior rectus (left)",
+  "blender": "Superior rectus muscle.l",
+  "label": "Superior rectus",
+  "side": "left",
+  "group": "other"
+ },
+ {
+  "node": "Trochlea of superior oblique (left)",
+  "blender": "Trochlea of superior oblique muscle.l",
+  "label": "Trochlea of superior oblique",
+  "side": "left",
+  "group": "other"
+ },
+ {
+  "node": "Frontalis (right)",
+  "blender": "Frontalis muscle.r",
+  "label": "Frontalis",
+  "side": "right",
+  "group": "other"
+ },
+ {
+  "node": "Occipitalis (right)",
+  "blender": "Occipitalis muscle.r",
+  "label": "Occipitalis",
+  "side": "right",
+  "group": "other"
+ },
+ {
+  "node": "Frontalis (left)",
+  "blender": "Frontalis muscle.l",
+  "label": "Frontalis",
+  "side": "left",
+  "group": "other"
+ },
+ {
+  "node": "Occipitalis (left)",
+  "blender": "Occipitalis muscle.l",
+  "label": "Occipitalis",
+  "side": "left",
+  "group": "other"
+ },
+ {
+  "node": "Temporoparietalis (right)",
+  "blender": "Temporoparietalis muscle.r",
+  "label": "Temporoparietalis",
+  "side": "right",
+  "group": "other"
+ },
+ {
+  "node": "Temporoparietalis (left)",
+  "blender": "Temporoparietalis muscle.l",
+  "label": "Temporoparietalis",
+  "side": "left",
+  "group": "other"
+ },
+ {
+  "node": "Nasalis (right)",
+  "blender": "Nasalis muscle.r",
+  "label": "Nasalis",
+  "side": "right",
+  "group": "other"
+ },
+ {
+  "node": "Nasalis (left)",
+  "blender": "Nasalis muscle.l",
+  "label": "Nasalis",
+  "side": "left",
+  "group": "other"
+ },
+ {
+  "node": "Orbital part of orbicularis oculi (right)",
+  "blender": "Orbital part of orbicularis oculi.r",
+  "label": "Orbital part of orbicularis oculi",
+  "side": "right",
+  "group": "other"
+ },
+ {
+  "node": "Palpebral part of orbicularis oculi (right)",
+  "blender": "Palpebral part of orbicularis oculi.r",
+  "label": "Palpebral part of orbicularis oculi",
+  "side": "right",
+  "group": "other"
+ },
+ {
+  "node": "Orbital part of orbicularis oculi (left)",
+  "blender": "Orbital part of orbicularis oculi.l",
+  "label": "Orbital part of orbicularis oculi",
+  "side": "left",
+  "group": "other"
+ },
+ {
+  "node": "Palpebral part of orbicularis oculi (left)",
+  "blender": "Palpebral part of orbicularis oculi.l",
+  "label": "Palpebral part of orbicularis oculi",
+  "side": "left",
+  "group": "other"
+ },
+ {
+  "node": "Orbicularis oris (right)",
+  "blender": "Orbicularis oris muscle.r",
+  "label": "Orbicularis oris",
+  "side": "right",
+  "group": "other"
+ },
+ {
+  "node": "Orbicularis oris (left)",
+  "blender": "Orbicularis oris muscle.l",
+  "label": "Orbicularis oris",
+  "side": "left",
+  "group": "other"
+ },
+ {
+  "node": "Zygomaticus major (right)",
+  "blender": "Zygomaticus major muscle.r",
+  "label": "Zygomaticus major",
+  "side": "right",
+  "group": "other"
+ },
+ {
+  "node": "Corrugator supercilii (right)",
+  "blender": "Corrugator supercilii.r",
+  "label": "Corrugator supercilii",
+  "side": "right",
+  "group": "other"
+ },
+ {
+  "node": "Depressor anguli oris (right)",
+  "blender": "Depressor anguli oris.r",
+  "label": "Depressor anguli oris",
+  "side": "right",
+  "group": "other"
+ },
+ {
+  "node": "Depressor labii inferioris (right)",
+  "blender": "Depressor labii inferioris.r",
+  "label": "Depressor labii inferioris",
+  "side": "right",
+  "group": "other"
+ },
+ {
+  "node": "Levator anguli oris (right)",
+  "blender": "Levator anguli oris.r",
+  "label": "Levator anguli oris",
+  "side": "right",
+  "group": "other"
+ },
+ {
+  "node": "Procerus (right)",
+  "blender": "Procerus muscle.r",
+  "label": "Procerus",
+  "side": "right",
+  "group": "other"
+ },
+ {
+  "node": "Risorius (right)",
+  "blender": "Risorius muscle.r",
+  "label": "Risorius",
+  "side": "right",
+  "group": "other"
+ },
+ {
+  "node": "Zygomaticus minor (right)",
+  "blender": "Zygomaticus minor muscle.r",
+  "label": "Zygomaticus minor",
+  "side": "right",
+  "group": "other"
+ },
+ {
+  "node": "Levator labii superioris (right)",
+  "blender": "Levator labii superioris.r",
+  "label": "Levator labii superioris",
+  "side": "right",
+  "group": "other"
+ },
+ {
+  "node": "Depressor septi nasi (right)",
+  "blender": "Depressor septi nasi.r",
+  "label": "Depressor septi nasi",
+  "side": "right",
+  "group": "other"
+ },
+ {
+  "node": "Mentalis (right)",
+  "blender": "Mentalis muscle.r",
+  "label": "Mentalis",
+  "side": "right",
+  "group": "other"
+ },
+ {
+  "node": "Levator nasolabialis (right)",
+  "blender": "Levator nasolabialis.r",
+  "label": "Levator nasolabialis",
+  "side": "right",
+  "group": "other"
+ },
+ {
+  "node": "Bucinator (right)",
+  "blender": "Bucinator.r",
+  "label": "Bucinator",
+  "side": "right",
+  "group": "other"
+ },
+ {
+  "node": "Zygomaticus major (left)",
+  "blender": "Zygomaticus major muscle.l",
+  "label": "Zygomaticus major",
+  "side": "left",
+  "group": "other"
+ },
+ {
+  "node": "Corrugator supercilii (left)",
+  "blender": "Corrugator supercilii.l",
+  "label": "Corrugator supercilii",
+  "side": "left",
+  "group": "other"
+ },
+ {
+  "node": "Depressor anguli oris (left)",
+  "blender": "Depressor anguli oris.l",
+  "label": "Depressor anguli oris",
+  "side": "left",
+  "group": "other"
+ },
+ {
+  "node": "Depressor labii inferioris (left)",
+  "blender": "Depressor labii inferioris.l",
+  "label": "Depressor labii inferioris",
+  "side": "left",
+  "group": "other"
+ },
+ {
+  "node": "Levator anguli oris (left)",
+  "blender": "Levator anguli oris.l",
+  "label": "Levator anguli oris",
+  "side": "left",
+  "group": "other"
+ },
+ {
+  "node": "Procerus (left)",
+  "blender": "Procerus muscle.l",
+  "label": "Procerus",
+  "side": "left",
+  "group": "other"
+ },
+ {
+  "node": "Risorius (left)",
+  "blender": "Risorius muscle.l",
+  "label": "Risorius",
+  "side": "left",
+  "group": "other"
+ },
+ {
+  "node": "Zygomaticus minor (left)",
+  "blender": "Zygomaticus minor muscle.l",
+  "label": "Zygomaticus minor",
+  "side": "left",
+  "group": "other"
+ },
+ {
+  "node": "Levator labii superioris (left)",
+  "blender": "Levator labii superioris.l",
+  "label": "Levator labii superioris",
+  "side": "left",
+  "group": "other"
+ },
+ {
+  "node": "Depressor septi nasi (left)",
+  "blender": "Depressor septi nasi.l",
+  "label": "Depressor septi nasi",
+  "side": "left",
+  "group": "other"
+ },
+ {
+  "node": "Mentalis (left)",
+  "blender": "Mentalis muscle.l",
+  "label": "Mentalis",
+  "side": "left",
+  "group": "other"
+ },
+ {
+  "node": "Levator nasolabialis (left)",
+  "blender": "Levator nasolabialis.l",
+  "label": "Levator nasolabialis",
+  "side": "left",
+  "group": "other"
+ },
+ {
+  "node": "Bucinator (left)",
+  "blender": "Bucinator.l",
+  "label": "Bucinator",
+  "side": "left",
+  "group": "other"
+ },
+ {
+  "node": "Superficial part of masseter (right)",
+  "blender": "Superficial part of masseter.r",
+  "label": "Superficial part of masseter",
+  "side": "right",
+  "group": "other"
+ },
+ {
+  "node": "Deep part of masseter (right)",
+  "blender": "Deep part of masseter.r",
+  "label": "Deep part of masseter",
+  "side": "right",
+  "group": "other"
+ },
+ {
+  "node": "Superficial part of masseter (left)",
+  "blender": "Superficial part of masseter.l",
+  "label": "Superficial part of masseter",
+  "side": "left",
+  "group": "other"
+ },
+ {
+  "node": "Deep part of masseter (left)",
+  "blender": "Deep part of masseter.l",
+  "label": "Deep part of masseter",
+  "side": "left",
+  "group": "other"
+ },
+ {
+  "node": "Medial pterygoid (right)",
+  "blender": "Medial pterygoid muscle.r",
+  "label": "Medial pterygoid",
+  "side": "right",
+  "group": "other"
+ },
+ {
+  "node": "Medial pterygoid (left)",
+  "blender": "Medial pterygoid muscle.l",
+  "label": "Medial pterygoid",
+  "side": "left",
+  "group": "other"
+ },
+ {
+  "node": "Inferior head of lateral pterygoid (right)",
+  "blender": "Inferior head of lateral pterygoid muscle.r",
+  "label": "Inferior head of lateral pterygoid",
+  "side": "right",
+  "group": "other"
+ },
+ {
+  "node": "Superior head of lateral pterygoid (right)",
+  "blender": "Superior head of lateral pterygoid muscle.r",
+  "label": "Superior head of lateral pterygoid",
+  "side": "right",
+  "group": "other"
+ },
+ {
+  "node": "Inferior head of lateral pterygoid (left)",
+  "blender": "Inferior head of lateral pterygoid muscle.l",
+  "label": "Inferior head of lateral pterygoid",
+  "side": "left",
+  "group": "other"
+ },
+ {
+  "node": "Superior head of lateral pterygoid (left)",
+  "blender": "Superior head of lateral pterygoid muscle.l",
+  "label": "Superior head of lateral pterygoid",
+  "side": "left",
+  "group": "other"
+ },
+ {
+  "node": "Temporalis (right)",
+  "blender": "Temporalis muscle.r",
+  "label": "Temporalis",
+  "side": "right",
+  "group": "other"
+ },
+ {
+  "node": "Temporalis (left)",
+  "blender": "Temporalis muscle.l",
+  "label": "Temporalis",
+  "side": "left",
+  "group": "other"
+ },
+ {
+  "node": "Hyoglossus (right)",
+  "blender": "Hyoglossus muscle.r",
+  "label": "Hyoglossus",
+  "side": "right",
+  "group": "other"
+ },
+ {
+  "node": "Hyoglossus (left)",
+  "blender": "Hyoglossus muscle.l",
+  "label": "Hyoglossus",
+  "side": "left",
+  "group": "other"
+ },
+ {
+  "node": "Genioglossus (right)",
+  "blender": "Genioglossus muscle.r",
+  "label": "Genioglossus",
+  "side": "right",
+  "group": "other"
+ },
+ {
+  "node": "Genioglossus (left)",
+  "blender": "Genioglossus muscle.l",
+  "label": "Genioglossus",
+  "side": "left",
+  "group": "other"
+ },
+ {
+  "node": "Palatopharyngeus (right)",
+  "blender": "Palatopharyngeus muscle.r",
+  "label": "Palatopharyngeus",
+  "side": "right",
+  "group": "other"
+ },
+ {
+  "node": "Palatopharyngeus (left)",
+  "blender": "Palatopharyngeus muscle.l",
+  "label": "Palatopharyngeus",
+  "side": "left",
+  "group": "other"
+ },
+ {
+  "node": "Sternocleidomastoid (right)",
+  "blender": "Sternocleidomastoid muscle.r",
+  "label": "Sternocleidomastoid",
+  "side": "right",
+  "group": "other"
+ },
+ {
+  "node": "Sternocleidomastoid (left)",
+  "blender": "Sternocleidomastoid muscle.l",
+  "label": "Sternocleidomastoid",
+  "side": "left",
+  "group": "other"
+ },
+ {
+  "node": "Anterior belly of digastric (right)",
+  "blender": "Anterior belly of digastric muscle.r",
+  "label": "Anterior belly of digastric",
+  "side": "right",
+  "group": "other"
+ },
+ {
+  "node": "Posterior belly of digastric (right)",
+  "blender": "Posterior belly of digastric muscle.r",
+  "label": "Posterior belly of digastric",
+  "side": "right",
+  "group": "other"
+ },
+ {
+  "node": "Anterior belly of digastric (left)",
+  "blender": "Anterior belly of digastric muscle.l",
+  "label": "Anterior belly of digastric",
+  "side": "left",
+  "group": "other"
+ },
+ {
+  "node": "Posterior belly of digastric (left)",
+  "blender": "Posterior belly of digastric muscle.l",
+  "label": "Posterior belly of digastric",
+  "side": "left",
+  "group": "other"
+ },
+ {
+  "node": "Mylohyoid (right)",
+  "blender": "Mylohyoid muscle.r",
+  "label": "Mylohyoid",
+  "side": "right",
+  "group": "other"
+ },
+ {
+  "node": "Stylohyoid (right)",
+  "blender": "Stylohyoid muscle.r",
+  "label": "Stylohyoid",
+  "side": "right",
+  "group": "other"
+ },
+ {
+  "node": "Geniohyoid (right)",
+  "blender": "Geniohyoid muscle.r",
+  "label": "Geniohyoid",
+  "side": "right",
+  "group": "other"
+ },
+ {
+  "node": "Mylohyoid (left)",
+  "blender": "Mylohyoid muscle.l",
+  "label": "Mylohyoid",
+  "side": "left",
+  "group": "other"
+ },
+ {
+  "node": "Stylohyoid (left)",
+  "blender": "Stylohyoid muscle.l",
+  "label": "Stylohyoid",
+  "side": "left",
+  "group": "other"
+ },
+ {
+  "node": "Geniohyoid (left)",
+  "blender": "Geniohyoid muscle.l",
+  "label": "Geniohyoid",
+  "side": "left",
+  "group": "other"
+ },
+ {
+  "node": "Omohyoid (right)",
+  "blender": "Omohyoid muscle.r",
+  "label": "Omohyoid",
+  "side": "right",
+  "group": "other"
+ },
+ {
+  "node": "Omohyoid (left)",
+  "blender": "Omohyoid muscle.l",
+  "label": "Omohyoid",
+  "side": "left",
+  "group": "other"
+ },
+ {
+  "node": "Sternohyoid (right)",
+  "blender": "Sternohyoid muscle.r",
+  "label": "Sternohyoid",
+  "side": "right",
+  "group": "other"
+ },
+ {
+  "node": "Sternothyroid (right)",
+  "blender": "Sternothyroid muscle.r",
+  "label": "Sternothyroid",
+  "side": "right",
+  "group": "other"
+ },
+ {
+  "node": "Thyrohyoid (right)",
+  "blender": "Thyrohyoid muscle.r",
+  "label": "Thyrohyoid",
+  "side": "right",
+  "group": "other"
+ },
+ {
+  "node": "Sternohyoid (left)",
+  "blender": "Sternohyoid muscle.l",
+  "label": "Sternohyoid",
+  "side": "left",
+  "group": "other"
+ },
+ {
+  "node": "Sternothyroid (left)",
+  "blender": "Sternothyroid muscle.l",
+  "label": "Sternothyroid",
+  "side": "left",
+  "group": "other"
+ },
+ {
+  "node": "Thyrohyoid (left)",
+  "blender": "Thyrohyoid muscle.l",
+  "label": "Thyrohyoid",
+  "side": "left",
+  "group": "other"
+ },
+ {
+  "node": "Superior pharyngeal constrictor (right)",
+  "blender": "Superior pharyngeal constrictor.r",
+  "label": "Superior pharyngeal constrictor",
+  "side": "right",
+  "group": "other"
+ },
+ {
+  "node": "Superior pharyngeal constrictor (left)",
+  "blender": "Superior pharyngeal constrictor.l",
+  "label": "Superior pharyngeal constrictor",
+  "side": "left",
+  "group": "other"
+ },
+ {
+  "node": "Middle pharyngeal constrictor (right)",
+  "blender": "Middle pharyngeal constrictor.r",
+  "label": "Middle pharyngeal constrictor",
+  "side": "right",
+  "group": "other"
+ },
+ {
+  "node": "Middle pharyngeal constrictor (left)",
+  "blender": "Middle pharyngeal constrictor.l",
+  "label": "Middle pharyngeal constrictor",
+  "side": "left",
+  "group": "other"
+ },
+ {
+  "node": "Inferior pharyngeal constrictor (right)",
+  "blender": "Inferior pharyngeal constrictor.r",
+  "label": "Inferior pharyngeal constrictor",
+  "side": "right",
+  "group": "other"
+ },
+ {
+  "node": "Inferior pharyngeal constrictor (left)",
+  "blender": "Inferior pharyngeal constrictor.l",
+  "label": "Inferior pharyngeal constrictor",
+  "side": "left",
+  "group": "other"
+ },
+ {
+  "node": "Stylopharyngeus (right)",
+  "blender": "Stylopharyngeus muscle.r",
+  "label": "Stylopharyngeus",
+  "side": "right",
+  "group": "other"
+ },
+ {
+  "node": "Stylopharyngeus (left)",
+  "blender": "Stylopharyngeus muscle.l",
+  "label": "Stylopharyngeus",
+  "side": "left",
+  "group": "other"
+ },
+ {
+  "node": "Oblique part of cricothyroid (right)",
+  "blender": "Oblique part of cricothyroid muscle.r",
+  "label": "Oblique part of cricothyroid",
+  "side": "right",
+  "group": "other"
+ },
+ {
+  "node": "Straight part of cricothyroid (right)",
+  "blender": "Straight part of cricothyroid muscle.r",
+  "label": "Straight part of cricothyroid",
+  "side": "right",
+  "group": "other"
+ },
+ {
+  "node": "Oblique part of cricothyroid (left)",
+  "blender": "Oblique part of cricothyroid muscle.l",
+  "label": "Oblique part of cricothyroid",
+  "side": "left",
+  "group": "other"
+ },
+ {
+  "node": "Straight part of cricothyroid (left)",
+  "blender": "Straight part of cricothyroid muscle.l",
+  "label": "Straight part of cricothyroid",
+  "side": "left",
+  "group": "other"
+ },
+ {
+  "node": "External part of thyro-arytenoid (right)",
+  "blender": "External part of thyro-arytenoid muscle.r",
+  "label": "External part of thyro-arytenoid",
+  "side": "right",
+  "group": "other"
+ },
+ {
+  "node": "External part of thyro-arytenoid (left)",
+  "blender": "External part of thyro-arytenoid muscle.l",
+  "label": "External part of thyro-arytenoid",
+  "side": "left",
+  "group": "other"
+ },
+ {
+  "node": "Ary-epiglottic part of oblique arytenoid (right)",
+  "blender": "Ary-epiglottic part of oblique arytenoid muscle.r",
+  "label": "Ary-epiglottic part of oblique arytenoid",
+  "side": "right",
+  "group": "other"
+ },
+ {
+  "node": "Thyro-epiglottic part of thyro-arytenoid (right)",
+  "blender": "Thyro-epiglottic part of thyro-arytenoid muscle.r",
+  "label": "Thyro-epiglottic part of thyro-arytenoid",
+  "side": "right",
+  "group": "other"
+ },
+ {
+  "node": "Ary-epiglottic part of oblique arytenoid (left)",
+  "blender": "Ary-epiglottic part of oblique arytenoid muscle.l",
+  "label": "Ary-epiglottic part of oblique arytenoid",
+  "side": "left",
+  "group": "other"
+ },
+ {
+  "node": "Thyro-epiglottic part of thyro-arytenoid (left)",
+  "blender": "Thyro-epiglottic part of thyro-arytenoid muscle.l",
+  "label": "Thyro-epiglottic part of thyro-arytenoid",
+  "side": "left",
+  "group": "other"
+ },
+ {
+  "node": "Transverse arytenoid (centre)",
+  "blender": "Transverse arytenoid muscle",
+  "label": "Transverse arytenoid",
+  "side": "centre",
+  "group": "other"
+ },
+ {
+  "node": "Lateral crico-arytenoid (right)",
+  "blender": "Lateral crico-arytenoid muscle.r",
+  "label": "Lateral crico-arytenoid",
+  "side": "right",
+  "group": "other"
+ },
+ {
+  "node": "Lateral crico-arytenoid (left)",
+  "blender": "Lateral crico-arytenoid muscle.l",
+  "label": "Lateral crico-arytenoid",
+  "side": "left",
+  "group": "other"
+ },
+ {
+  "node": "Posterior crico-arytenoid (right)",
+  "blender": "Posterior crico-arytenoid muscle.r",
+  "label": "Posterior crico-arytenoid",
+  "side": "right",
+  "group": "other"
+ },
+ {
+  "node": "Posterior crico-arytenoid (left)",
+  "blender": "Posterior crico-arytenoid muscle.l",
+  "label": "Posterior crico-arytenoid",
+  "side": "left",
+  "group": "other"
+ },
+ {
+  "node": "Platysma (right)",
+  "blender": "Platysma.r",
+  "label": "Platysma",
+  "side": "right",
+  "group": "other"
+ },
+ {
+  "node": "Scalenus medius (right)",
+  "blender": "Scalenus medius muscle.r",
+  "label": "Scalenus medius",
+  "side": "right",
+  "group": "other"
+ },
+ {
+  "node": "Scalenus posterior (right)",
+  "blender": "Scalenus posterior muscle.r",
+  "label": "Scalenus posterior",
+  "side": "right",
+  "group": "other"
+ },
+ {
+  "node": "Scalenus anterior (right)",
+  "blender": "Scalenus anterior muscle.r",
+  "label": "Scalenus anterior",
+  "side": "right",
+  "group": "other"
+ },
+ {
+  "node": "Longus capitis (right)",
+  "blender": "Longus capitis muscle.r",
+  "label": "Longus capitis",
+  "side": "right",
+  "group": "other"
+ },
+ {
+  "node": "Longus colli (right)",
+  "blender": "Longus colli muscle.r",
+  "label": "Longus colli",
+  "side": "right",
+  "group": "other"
+ },
+ {
+  "node": "Rectus anterior capitis (right)",
+  "blender": "Rectus anterior capitis muscle.r",
+  "label": "Rectus anterior capitis",
+  "side": "right",
+  "group": "other"
+ },
+ {
+  "node": "Rectus lateralis capitis (right)",
+  "blender": "Rectus lateralis capitis muscle.r",
+  "label": "Rectus lateralis capitis",
+  "side": "right",
+  "group": "other"
+ },
+ {
+  "node": "Platysma (left)",
+  "blender": "Platysma.l",
+  "label": "Platysma",
+  "side": "left",
+  "group": "other"
+ },
+ {
+  "node": "Scalenus medius (left)",
+  "blender": "Scalenus medius muscle.l",
+  "label": "Scalenus medius",
+  "side": "left",
+  "group": "other"
+ },
+ {
+  "node": "Scalenus posterior (left)",
+  "blender": "Scalenus posterior muscle.l",
+  "label": "Scalenus posterior",
+  "side": "left",
+  "group": "other"
+ },
+ {
+  "node": "Scalenus anterior (left)",
+  "blender": "Scalenus anterior muscle.l",
+  "label": "Scalenus anterior",
+  "side": "left",
+  "group": "other"
+ },
+ {
+  "node": "Longus capitis (left)",
+  "blender": "Longus capitis muscle.l",
+  "label": "Longus capitis",
+  "side": "left",
+  "group": "other"
+ },
+ {
+  "node": "Longus colli (left)",
+  "blender": "Longus colli muscle.l",
+  "label": "Longus colli",
+  "side": "left",
+  "group": "other"
+ },
+ {
+  "node": "Rectus anterior capitis (left)",
+  "blender": "Rectus anterior capitis muscle.l",
+  "label": "Rectus anterior capitis",
+  "side": "left",
+  "group": "other"
+ },
+ {
+  "node": "Rectus lateralis capitis (left)",
+  "blender": "Rectus lateralis capitis muscle.l",
+  "label": "Rectus lateralis capitis",
+  "side": "left",
+  "group": "other"
+ },
+ {
+  "node": "Obliquus inferior capitis (right)",
+  "blender": "Obliquus inferior capitis muscle.r",
+  "label": "Obliquus inferior capitis",
+  "side": "right",
+  "group": "other"
+ },
+ {
+  "node": "Obliquus superior capitis (right)",
+  "blender": "Obliquus superior capitis muscle.r",
+  "label": "Obliquus superior capitis",
+  "side": "right",
+  "group": "other"
+ },
+ {
+  "node": "Rectus posterior major capitis (right)",
+  "blender": "Rectus posterior major capitis muscle.r",
+  "label": "Rectus posterior major capitis",
+  "side": "right",
+  "group": "other"
+ },
+ {
+  "node": "Rectus posterior minor capitis (right)",
+  "blender": "Rectus posterior minor capitis muscle.r",
+  "label": "Rectus posterior minor capitis",
+  "side": "right",
+  "group": "other"
+ },
+ {
+  "node": "Obliquus inferior capitis (left)",
+  "blender": "Obliquus inferior capitis muscle.l",
+  "label": "Obliquus inferior capitis",
+  "side": "left",
+  "group": "other"
+ },
+ {
+  "node": "Obliquus superior capitis (left)",
+  "blender": "Obliquus superior capitis muscle.l",
+  "label": "Obliquus superior capitis",
+  "side": "left",
+  "group": "other"
+ },
+ {
+  "node": "Rectus posterior major capitis (left)",
+  "blender": "Rectus posterior major capitis muscle.l",
+  "label": "Rectus posterior major capitis",
+  "side": "left",
+  "group": "other"
+ },
+ {
+  "node": "Rectus posterior minor capitis (left)",
+  "blender": "Rectus posterior minor capitis muscle.l",
+  "label": "Rectus posterior minor capitis",
+  "side": "left",
+  "group": "other"
+ },
+ {
+  "node": "Iliocostalis lumborum (right)",
+  "blender": "Iliocostalis lumborum muscle.r",
+  "label": "Iliocostalis lumborum",
+  "side": "right",
+  "group": "lower_back"
+ },
+ {
+  "node": "Iliocostalis thoracis (right)",
+  "blender": "Iliocostalis thoracis muscle.r",
+  "label": "Iliocostalis thoracis",
+  "side": "right",
+  "group": "lower_back"
+ },
+ {
+  "node": "Iliocostalis colli (right)",
+  "blender": "Iliocostalis colli muscle.r",
+  "label": "Iliocostalis colli",
+  "side": "right",
+  "group": "other"
+ },
+ {
+  "node": "Iliocostalis lumborum (left)",
+  "blender": "Iliocostalis lumborum muscle.l",
+  "label": "Iliocostalis lumborum",
+  "side": "left",
+  "group": "lower_back"
+ },
+ {
+  "node": "Iliocostalis thoracis (left)",
+  "blender": "Iliocostalis thoracis muscle.l",
+  "label": "Iliocostalis thoracis",
+  "side": "left",
+  "group": "lower_back"
+ },
+ {
+  "node": "Iliocostalis colli (centre)",
+  "blender": "Iliocostalis colli muscle",
+  "label": "Iliocostalis colli",
+  "side": "centre",
+  "group": "other"
+ },
+ {
+  "node": "Longissimus thoracis (right)",
+  "blender": "Longissimus thoracis muscle.r",
+  "label": "Longissimus thoracis",
+  "side": "right",
+  "group": "lower_back"
+ },
+ {
+  "node": "Longissimus thoracis (left)",
+  "blender": "Longissimus thoracis muscle.l",
+  "label": "Longissimus thoracis",
+  "side": "left",
+  "group": "lower_back"
+ },
+ {
+  "node": "Longissimus capitis (right)",
+  "blender": "Longissimus capitis muscle.r",
+  "label": "Longissimus capitis",
+  "side": "right",
+  "group": "other"
+ },
+ {
+  "node": "Longissimus colli (right)",
+  "blender": "Longissimus colli muscle.r",
+  "label": "Longissimus colli",
+  "side": "right",
+  "group": "other"
+ },
+ {
+  "node": "Longissimus capitis (left)",
+  "blender": "Longissimus capitis muscle.l",
+  "label": "Longissimus capitis",
+  "side": "left",
+  "group": "other"
+ },
+ {
+  "node": "Longissimus colli (left)",
+  "blender": "Longissimus colli muscle.l",
+  "label": "Longissimus colli",
+  "side": "left",
+  "group": "other"
+ },
+ {
+  "node": "Spinalis capitis (right)",
+  "blender": "Spinalis capitis muscle.r",
+  "label": "Spinalis capitis",
+  "side": "right",
+  "group": "other"
+ },
+ {
+  "node": "Spinalis colli (right)",
+  "blender": "Spinalis colli muscle.r",
+  "label": "Spinalis colli",
+  "side": "right",
+  "group": "other"
+ },
+ {
+  "node": "Spinalis thoracis (right)",
+  "blender": "Spinalis thoracis muscle.r",
+  "label": "Spinalis thoracis",
+  "side": "right",
+  "group": "lower_back"
+ },
+ {
+  "node": "Spinalis capitis (left)",
+  "blender": "Spinalis capitis muscle.l",
+  "label": "Spinalis capitis",
+  "side": "left",
+  "group": "other"
+ },
+ {
+  "node": "Spinalis colli (left)",
+  "blender": "Spinalis colli muscle.l",
+  "label": "Spinalis colli",
+  "side": "left",
+  "group": "other"
+ },
+ {
+  "node": "Spinalis thoracis (left)",
+  "blender": "Spinalis thoracis muscle.l",
+  "label": "Spinalis thoracis",
+  "side": "left",
+  "group": "lower_back"
+ },
+ {
+  "node": "Splenius capitis (right)",
+  "blender": "Splenius capitis muscle.r",
+  "label": "Splenius capitis",
+  "side": "right",
+  "group": "other"
+ },
+ {
+  "node": "Splenius colli (right)",
+  "blender": "Splenius colli muscle.r",
+  "label": "Splenius colli",
+  "side": "right",
+  "group": "other"
+ },
+ {
+  "node": "Splenius capitis (left)",
+  "blender": "Splenius capitis muscle.l",
+  "label": "Splenius capitis",
+  "side": "left",
+  "group": "other"
+ },
+ {
+  "node": "Splenius colli (left)",
+  "blender": "Splenius colli muscle.l",
+  "label": "Splenius colli",
+  "side": "left",
+  "group": "other"
+ },
+ {
+  "node": "Multifidus colli (right)",
+  "blender": "Multifidus colli muscle.r",
+  "label": "Multifidus colli",
+  "side": "right",
+  "group": "other"
+ },
+ {
+  "node": "Multifidus thoracis (right)",
+  "blender": "Multifidus thoracis muscle.r",
+  "label": "Multifidus thoracis",
+  "side": "right",
+  "group": "lower_back"
+ },
+ {
+  "node": "Multifidus lumborum (right)",
+  "blender": "Multifidus lumborum muscle.r",
+  "label": "Multifidus lumborum",
+  "side": "right",
+  "group": "lower_back"
+ },
+ {
+  "node": "Multifidus colli (left)",
+  "blender": "Multifidus colli muscle.l",
+  "label": "Multifidus colli",
+  "side": "left",
+  "group": "other"
+ },
+ {
+  "node": "Multifidus thoracis (left)",
+  "blender": "Multifidus thoracis muscle.l",
+  "label": "Multifidus thoracis",
+  "side": "left",
+  "group": "lower_back"
+ },
+ {
+  "node": "Multifidus lumborum (left)",
+  "blender": "Multifidus lumborum muscle.l",
+  "label": "Multifidus lumborum",
+  "side": "left",
+  "group": "lower_back"
+ },
+ {
+  "node": "Semispinalis thoracis (right)",
+  "blender": "Semispinalis thoracis muscle.r",
+  "label": "Semispinalis thoracis",
+  "side": "right",
+  "group": "lower_back"
+ },
+ {
+  "node": "Semispinalis colli (right)",
+  "blender": "Semispinalis colli muscle.r",
+  "label": "Semispinalis colli",
+  "side": "right",
+  "group": "other"
+ },
+ {
+  "node": "Semispinalis thoracis (left)",
+  "blender": "Semispinalis thoracis muscle.l",
+  "label": "Semispinalis thoracis",
+  "side": "left",
+  "group": "lower_back"
+ },
+ {
+  "node": "Semispinalis colli (left)",
+  "blender": "Semispinalis colli muscle.l",
+  "label": "Semispinalis colli",
+  "side": "left",
+  "group": "other"
+ },
+ {
+  "node": "Rotatores (left)",
+  "blender": "Rotatores.l",
+  "label": "Rotatores",
+  "side": "left",
+  "group": "lower_back"
+ },
+ {
+  "node": "Rotatores (right)",
+  "blender": "Rotatores.r",
+  "label": "Rotatores",
+  "side": "right",
+  "group": "lower_back"
+ },
+ {
+  "node": "Interspinales colli muscles (right)",
+  "blender": "Interspinales colli muscles.r",
+  "label": "Interspinales colli muscles",
+  "side": "right",
+  "group": "other"
+ },
+ {
+  "node": "Interspinales thoracis muscles (right)",
+  "blender": "Interspinales thoracis muscles.r",
+  "label": "Interspinales thoracis muscles",
+  "side": "right",
+  "group": "lower_back"
+ },
+ {
+  "node": "Interspinales lumborum muscles (right)",
+  "blender": "Interspinales lumborum muscles.r",
+  "label": "Interspinales lumborum muscles",
+  "side": "right",
+  "group": "lower_back"
+ },
+ {
+  "node": "Interspinales colli muscles (left)",
+  "blender": "Interspinales colli muscles.l",
+  "label": "Interspinales colli muscles",
+  "side": "left",
+  "group": "other"
+ },
+ {
+  "node": "Interspinales thoracis muscles (left)",
+  "blender": "Interspinales thoracis muscles.l",
+  "label": "Interspinales thoracis muscles",
+  "side": "left",
+  "group": "lower_back"
+ },
+ {
+  "node": "Interspinales lumborum muscles (left)",
+  "blender": "Interspinales lumborum muscles.l",
+  "label": "Interspinales lumborum muscles",
+  "side": "left",
+  "group": "lower_back"
+ },
+ {
+  "node": "Ascending part of trapezius (right)",
+  "blender": "Ascending part of trapezius muscle.r",
+  "label": "Ascending part of trapezius",
+  "side": "right",
+  "group": "traps"
+ },
+ {
+  "node": "Descending part of trapezius (right)",
+  "blender": "Descending part of trapezius muscle.r",
+  "label": "Descending part of trapezius",
+  "side": "right",
+  "group": "traps"
+ },
+ {
+  "node": "Transverse part of trapezius (right)",
+  "blender": "Transverse part of trapezius muscle.r",
+  "label": "Transverse part of trapezius",
+  "side": "right",
+  "group": "traps"
+ },
+ {
+  "node": "Ascending part of trapezius (left)",
+  "blender": "Ascending part of trapezius muscle.l",
+  "label": "Ascending part of trapezius",
+  "side": "left",
+  "group": "traps"
+ },
+ {
+  "node": "Descending part of trapezius (left)",
+  "blender": "Descending part of trapezius muscle.l",
+  "label": "Descending part of trapezius",
+  "side": "left",
+  "group": "traps"
+ },
+ {
+  "node": "Transverse part of trapezius (left)",
+  "blender": "Transverse part of trapezius muscle.l",
+  "label": "Transverse part of trapezius",
+  "side": "left",
+  "group": "traps"
+ },
+ {
+  "node": "Dorsal parts of lateral intertransversarii lumborum muscles (right)",
+  "blender": "Dorsal parts of lateral intertransversarii lumborum muscles.r",
+  "label": "Dorsal parts of lateral intertransversarii lumborum muscles",
+  "side": "right",
+  "group": "other"
+ },
+ {
+  "node": "Ventral parts of lateral intertransversarii lumborum muscles (right)",
+  "blender": "Ventral parts of lateral intertransversarii lumborum muscles.r",
+  "label": "Ventral parts of lateral intertransversarii lumborum muscles",
+  "side": "right",
+  "group": "other"
+ },
+ {
+  "node": "Dorsal parts of lateral intertransversarii lumborum muscles (left)",
+  "blender": "Dorsal parts of lateral intertransversarii lumborum muscles.l",
+  "label": "Dorsal parts of lateral intertransversarii lumborum muscles",
+  "side": "left",
+  "group": "other"
+ },
+ {
+  "node": "Ventral parts of lateral intertransversarii lumborum muscles (left)",
+  "blender": "Ventral parts of lateral intertransversarii lumborum muscles.l",
+  "label": "Ventral parts of lateral intertransversarii lumborum muscles",
+  "side": "left",
+  "group": "other"
+ },
+ {
+  "node": "Levator scapulae (right)",
+  "blender": "Levator scapulae.r",
+  "label": "Levator scapulae",
+  "side": "right",
+  "group": "traps"
+ },
+ {
+  "node": "Rhomboid major (right)",
+  "blender": "Rhomboid major muscle.r",
+  "label": "Rhomboid major",
+  "side": "right",
+  "group": "traps"
+ },
+ {
+  "node": "Rhomboid minor (right)",
+  "blender": "Rhomboid minor muscle.r",
+  "label": "Rhomboid minor",
+  "side": "right",
+  "group": "traps"
+ },
+ {
+  "node": "Latissimus dorsi (right)",
+  "blender": "Latissimus dorsi muscle.r",
+  "label": "Latissimus dorsi",
+  "side": "right",
+  "group": "lats"
+ },
+ {
+  "node": "Serratus posterior inferior (right)",
+  "blender": "Serratus posterior inferior muscle.r",
+  "label": "Serratus posterior inferior",
+  "side": "right",
+  "group": "other"
+ },
+ {
+  "node": "Serratus posterior superior (right)",
+  "blender": "Serratus posterior superior muscle.r",
+  "label": "Serratus posterior superior",
+  "side": "right",
+  "group": "other"
+ },
+ {
+  "node": "Levator scapulae (left)",
+  "blender": "Levator scapulae.l",
+  "label": "Levator scapulae",
+  "side": "left",
+  "group": "traps"
+ },
+ {
+  "node": "Rhomboid major (left)",
+  "blender": "Rhomboid major muscle.l",
+  "label": "Rhomboid major",
+  "side": "left",
+  "group": "traps"
+ },
+ {
+  "node": "Rhomboid minor (left)",
+  "blender": "Rhomboid minor muscle.l",
+  "label": "Rhomboid minor",
+  "side": "left",
+  "group": "traps"
+ },
+ {
+  "node": "Latissimus dorsi (left)",
+  "blender": "Latissimus dorsi muscle.l",
+  "label": "Latissimus dorsi",
+  "side": "left",
+  "group": "lats"
+ },
+ {
+  "node": "Serratus posterior inferior (left)",
+  "blender": "Serratus posterior inferior muscle.l",
+  "label": "Serratus posterior inferior",
+  "side": "left",
+  "group": "other"
+ },
+ {
+  "node": "Serratus posterior superior (left)",
+  "blender": "Serratus posterior superior muscle.l",
+  "label": "Serratus posterior superior",
+  "side": "left",
+  "group": "other"
+ },
+ {
+  "node": "Clavicular head of pectoralis major (right)",
+  "blender": "Clavicular head of pectoralis major muscle.r",
+  "label": "Clavicular head of pectoralis major",
+  "side": "right",
+  "group": "chest"
+ },
+ {
+  "node": "Sternocostal head of pectoralis major (right)",
+  "blender": "Sternocostal head of pectoralis major muscle.r",
+  "label": "Sternocostal head of pectoralis major",
+  "side": "right",
+  "group": "chest"
+ },
+ {
+  "node": "(Abdominal part of pectoralis major muscle) (right)",
+  "blender": "(Abdominal part of pectoralis major muscle).r",
+  "label": "(Abdominal part of pectoralis major muscle)",
+  "side": "right",
+  "group": "chest"
+ },
+ {
+  "node": "Clavicular head of pectoralis major (left)",
+  "blender": "Clavicular head of pectoralis major muscle.l",
+  "label": "Clavicular head of pectoralis major",
+  "side": "left",
+  "group": "chest"
+ },
+ {
+  "node": "Sternocostal head of pectoralis major (left)",
+  "blender": "Sternocostal head of pectoralis major muscle.l",
+  "label": "Sternocostal head of pectoralis major",
+  "side": "left",
+  "group": "chest"
+ },
+ {
+  "node": "(Abdominal part of pectoralis major muscle) (left)",
+  "blender": "(Abdominal part of pectoralis major muscle).l",
+  "label": "(Abdominal part of pectoralis major muscle)",
+  "side": "left",
+  "group": "chest"
+ },
+ {
+  "node": "Levatores longi costarum (right)",
+  "blender": "Levatores longi costarum.r",
+  "label": "Levatores longi costarum",
+  "side": "right",
+  "group": "lower_back"
+ },
+ {
+  "node": "Levatores breves costarum (right)",
+  "blender": "Levatores breves costarum.r",
+  "label": "Levatores breves costarum",
+  "side": "right",
+  "group": "lower_back"
+ },
+ {
+  "node": "Levatores longi costarum (left)",
+  "blender": "Levatores longi costarum.l",
+  "label": "Levatores longi costarum",
+  "side": "left",
+  "group": "lower_back"
+ },
+ {
+  "node": "Levatores breves costarum (left)",
+  "blender": "Levatores breves costarum.l",
+  "label": "Levatores breves costarum",
+  "side": "left",
+  "group": "lower_back"
+ },
+ {
+  "node": "Pectoralis minor (right)",
+  "blender": "Pectoralis minor muscle.r",
+  "label": "Pectoralis minor",
+  "side": "right",
+  "group": "chest"
+ },
+ {
+  "node": "External intercostal muscles (right)",
+  "blender": "External intercostal muscles.r",
+  "label": "External intercostal muscles",
+  "side": "right",
+  "group": "other"
+ },
+ {
+  "node": "Internal intercostal muscles (right)",
+  "blender": "Internal intercostal muscles.r",
+  "label": "Internal intercostal muscles",
+  "side": "right",
+  "group": "other"
+ },
+ {
+  "node": "Serratus anterior (right)",
+  "blender": "Serratus anterior muscle.r",
+  "label": "Serratus anterior",
+  "side": "right",
+  "group": "other"
+ },
+ {
+  "node": "Innermost intercostal muscles (right)",
+  "blender": "Innermost intercostal muscles.r",
+  "label": "Innermost intercostal muscles",
+  "side": "right",
+  "group": "other"
+ },
+ {
+  "node": "Subclavius (right)",
+  "blender": "Subclavius muscle.r",
+  "label": "Subclavius",
+  "side": "right",
+  "group": "other"
+ },
+ {
+  "node": "Transversus thoracis (right)",
+  "blender": "Transversus thoracis muscle.r",
+  "label": "Transversus thoracis",
+  "side": "right",
+  "group": "other"
+ },
+ {
+  "node": "Pectoralis minor (left)",
+  "blender": "Pectoralis minor muscle.l",
+  "label": "Pectoralis minor",
+  "side": "left",
+  "group": "chest"
+ },
+ {
+  "node": "External intercostal muscles (left)",
+  "blender": "External intercostal muscles.l",
+  "label": "External intercostal muscles",
+  "side": "left",
+  "group": "other"
+ },
+ {
+  "node": "Internal intercostal muscles (left)",
+  "blender": "Internal intercostal muscles.l",
+  "label": "Internal intercostal muscles",
+  "side": "left",
+  "group": "other"
+ },
+ {
+  "node": "Serratus anterior (left)",
+  "blender": "Serratus anterior muscle.l",
+  "label": "Serratus anterior",
+  "side": "left",
+  "group": "other"
+ },
+ {
+  "node": "Innermost intercostal muscles (left)",
+  "blender": "Innermost intercostal muscles.l",
+  "label": "Innermost intercostal muscles",
+  "side": "left",
+  "group": "other"
+ },
+ {
+  "node": "Subclavius (left)",
+  "blender": "Subclavius muscle.l",
+  "label": "Subclavius",
+  "side": "left",
+  "group": "other"
+ },
+ {
+  "node": "Transversus thoracis (left)",
+  "blender": "Transversus thoracis muscle.l",
+  "label": "Transversus thoracis",
+  "side": "left",
+  "group": "other"
+ },
+ {
+  "node": "Diaphragm (centre)",
+  "blender": "Diaphragm",
+  "label": "Diaphragm",
+  "side": "centre",
+  "group": "other"
+ },
+ {
+  "node": "Rectus abdominis (right)",
+  "blender": "Rectus abdominis muscle.r",
+  "label": "Rectus abdominis",
+  "side": "right",
+  "group": "abs"
+ },
+ {
+  "node": "Rectus abdominis (left)",
+  "blender": "Rectus abdominis muscle.l",
+  "label": "Rectus abdominis",
+  "side": "left",
+  "group": "abs"
+ },
+ {
+  "node": "External abdominal oblique (right)",
+  "blender": "External abdominal oblique muscle.r",
+  "label": "External abdominal oblique",
+  "side": "right",
+  "group": "obliques"
+ },
+ {
+  "node": "External abdominal oblique (left)",
+  "blender": "External abdominal oblique muscle.l",
+  "label": "External abdominal oblique",
+  "side": "left",
+  "group": "obliques"
+ },
+ {
+  "node": "Internal abdominal oblique (right)",
+  "blender": "Internal abdominal oblique muscle.r",
+  "label": "Internal abdominal oblique",
+  "side": "right",
+  "group": "obliques"
+ },
+ {
+  "node": "Internal abdominal oblique (left)",
+  "blender": "Internal abdominal oblique muscle.l",
+  "label": "Internal abdominal oblique",
+  "side": "left",
+  "group": "obliques"
+ },
+ {
+  "node": "Transversus abdominis (right)",
+  "blender": "Transversus abdominis muscle.r",
+  "label": "Transversus abdominis",
+  "side": "right",
+  "group": "abs"
+ },
+ {
+  "node": "Transversus abdominis (left)",
+  "blender": "Transversus abdominis muscle.l",
+  "label": "Transversus abdominis",
+  "side": "left",
+  "group": "abs"
+ },
+ {
+  "node": "Pyramidalis (right)",
+  "blender": "Pyramidalis muscle.r",
+  "label": "Pyramidalis",
+  "side": "right",
+  "group": "abs"
+ },
+ {
+  "node": "Quadratus lumborum (right)",
+  "blender": "Quadratus lumborum muscle.r",
+  "label": "Quadratus lumborum",
+  "side": "right",
+  "group": "lower_back"
+ },
+ {
+  "node": "Pyramidalis (left)",
+  "blender": "Pyramidalis muscle.l",
+  "label": "Pyramidalis",
+  "side": "left",
+  "group": "abs"
+ },
+ {
+  "node": "Quadratus lumborum (left)",
+  "blender": "Quadratus lumborum muscle.l",
+  "label": "Quadratus lumborum",
+  "side": "left",
+  "group": "lower_back"
+ },
+ {
+  "node": "Coccygeus (right)",
+  "blender": "Coccygeus muscle.r",
+  "label": "Coccygeus",
+  "side": "right",
+  "group": "other"
+ },
+ {
+  "node": "Iliococcygeus (right)",
+  "blender": "Iliococcygeus muscle.r",
+  "label": "Iliococcygeus",
+  "side": "right",
+  "group": "other"
+ },
+ {
+  "node": "Pubo-analis (right)",
+  "blender": "Pubo-analis muscle.r",
+  "label": "Pubo-analis",
+  "side": "right",
+  "group": "other"
+ },
+ {
+  "node": "Pubococcygeus (right)",
+  "blender": "Pubococcygeus muscle.r",
+  "label": "Pubococcygeus",
+  "side": "right",
+  "group": "other"
+ },
+ {
+  "node": "Coccygeus (left)",
+  "blender": "Coccygeus muscle.l",
+  "label": "Coccygeus",
+  "side": "left",
+  "group": "other"
+ },
+ {
+  "node": "Iliococcygeus (left)",
+  "blender": "Iliococcygeus muscle.l",
+  "label": "Iliococcygeus",
+  "side": "left",
+  "group": "other"
+ },
+ {
+  "node": "Pubo-analis (left)",
+  "blender": "Pubo-analis muscle.l",
+  "label": "Pubo-analis",
+  "side": "left",
+  "group": "other"
+ },
+ {
+  "node": "Pubococcygeus (left)",
+  "blender": "Pubococcygeus muscle.l",
+  "label": "Pubococcygeus",
+  "side": "left",
+  "group": "other"
+ },
+ {
+  "node": "Acromial part of deltoid (right)",
+  "blender": "Acromial part of deltoid muscle.r",
+  "label": "Acromial part of deltoid",
+  "side": "right",
+  "group": "shoulders"
+ },
+ {
+  "node": "Clavicular part of deltoid (right)",
+  "blender": "Clavicular part of deltoid muscle.r",
+  "label": "Clavicular part of deltoid",
+  "side": "right",
+  "group": "shoulders"
+ },
+ {
+  "node": "Scapular spinal part of deltoid (right)",
+  "blender": "Scapular spinal part of deltoid muscle.r",
+  "label": "Scapular spinal part of deltoid",
+  "side": "right",
+  "group": "shoulders"
+ },
+ {
+  "node": "Acromial part of deltoid (left)",
+  "blender": "Acromial part of deltoid muscle.l",
+  "label": "Acromial part of deltoid",
+  "side": "left",
+  "group": "shoulders"
+ },
+ {
+  "node": "Clavicular part of deltoid (left)",
+  "blender": "Clavicular part of deltoid muscle.l",
+  "label": "Clavicular part of deltoid",
+  "side": "left",
+  "group": "shoulders"
+ },
+ {
+  "node": "Scapular spinal part of deltoid (left)",
+  "blender": "Scapular spinal part of deltoid muscle.l",
+  "label": "Scapular spinal part of deltoid",
+  "side": "left",
+  "group": "shoulders"
+ },
+ {
+  "node": "Subscapularis (right)",
+  "blender": "Subscapularis muscle.r",
+  "label": "Subscapularis",
+  "side": "right",
+  "group": "other"
+ },
+ {
+  "node": "Supraspinatus (right)",
+  "blender": "Supraspinatus muscle.r",
+  "label": "Supraspinatus",
+  "side": "right",
+  "group": "other"
+ },
+ {
+  "node": "Teres minor (right)",
+  "blender": "Teres minor muscle.r",
+  "label": "Teres minor",
+  "side": "right",
+  "group": "other"
+ },
+ {
+  "node": "Infraspinatus (right)",
+  "blender": "Infraspinatus muscle.r",
+  "label": "Infraspinatus",
+  "side": "right",
+  "group": "other"
+ },
+ {
+  "node": "Subscapularis (left)",
+  "blender": "Subscapularis muscle.l",
+  "label": "Subscapularis",
+  "side": "left",
+  "group": "other"
+ },
+ {
+  "node": "Supraspinatus (left)",
+  "blender": "Supraspinatus muscle.l",
+  "label": "Supraspinatus",
+  "side": "left",
+  "group": "other"
+ },
+ {
+  "node": "Teres minor (left)",
+  "blender": "Teres minor muscle.l",
+  "label": "Teres minor",
+  "side": "left",
+  "group": "other"
+ },
+ {
+  "node": "Infraspinatus (left)",
+  "blender": "Infraspinatus muscle.l",
+  "label": "Infraspinatus",
+  "side": "left",
+  "group": "other"
+ },
+ {
+  "node": "Teres major (right)",
+  "blender": "Teres major muscle.r",
+  "label": "Teres major",
+  "side": "right",
+  "group": "other"
+ },
+ {
+  "node": "Teres major (left)",
+  "blender": "Teres major muscle.l",
+  "label": "Teres major",
+  "side": "left",
+  "group": "other"
+ },
+ {
+  "node": "Long head of biceps brachii (right)",
+  "blender": "Long head of biceps brachii.r",
+  "label": "Long head of biceps brachii",
+  "side": "right",
+  "group": "biceps"
+ },
+ {
+  "node": "Short head of biceps brachii (right)",
+  "blender": "Short head of biceps brachii.r",
+  "label": "Short head of biceps brachii",
+  "side": "right",
+  "group": "biceps"
+ },
+ {
+  "node": "Long head of biceps brachii (left)",
+  "blender": "Long head of biceps brachii.l",
+  "label": "Long head of biceps brachii",
+  "side": "left",
+  "group": "biceps"
+ },
+ {
+  "node": "Short head of biceps brachii (left)",
+  "blender": "Short head of biceps brachii.l",
+  "label": "Short head of biceps brachii",
+  "side": "left",
+  "group": "biceps"
+ },
+ {
+  "node": "Brachialis (right)",
+  "blender": "Brachialis muscle.r",
+  "label": "Brachialis",
+  "side": "right",
+  "group": "biceps"
+ },
+ {
+  "node": "Coracobrachialis (right)",
+  "blender": "Coracobrachialis muscle.r",
+  "label": "Coracobrachialis",
+  "side": "right",
+  "group": "biceps"
+ },
+ {
+  "node": "Brachialis (left)",
+  "blender": "Brachialis muscle.l",
+  "label": "Brachialis",
+  "side": "left",
+  "group": "biceps"
+ },
+ {
+  "node": "Coracobrachialis (left)",
+  "blender": "Coracobrachialis muscle.l",
+  "label": "Coracobrachialis",
+  "side": "left",
+  "group": "biceps"
+ },
+ {
+  "node": "Medial head of triceps brachii (right)",
+  "blender": "Medial head of triceps brachii.r",
+  "label": "Medial head of triceps brachii",
+  "side": "right",
+  "group": "triceps"
+ },
+ {
+  "node": "Lateral head of triceps brachii (right)",
+  "blender": "Lateral head of triceps brachii.r",
+  "label": "Lateral head of triceps brachii",
+  "side": "right",
+  "group": "triceps"
+ },
+ {
+  "node": "Long head of triceps brachii (right)",
+  "blender": "Long head of triceps brachii.r",
+  "label": "Long head of triceps brachii",
+  "side": "right",
+  "group": "triceps"
+ },
+ {
+  "node": "Medial head of triceps brachii (left)",
+  "blender": "Medial head of triceps brachii.l",
+  "label": "Medial head of triceps brachii",
+  "side": "left",
+  "group": "triceps"
+ },
+ {
+  "node": "Lateral head of triceps brachii (left)",
+  "blender": "Lateral head of triceps brachii.l",
+  "label": "Lateral head of triceps brachii",
+  "side": "left",
+  "group": "triceps"
+ },
+ {
+  "node": "Long head of triceps brachii (left)",
+  "blender": "Long head of triceps brachii.l",
+  "label": "Long head of triceps brachii",
+  "side": "left",
+  "group": "triceps"
+ },
+ {
+  "node": "Superficial head of pronator teres (right)",
+  "blender": "Superficial head of pronator teres.r",
+  "label": "Superficial head of pronator teres",
+  "side": "right",
+  "group": "forearm"
+ },
+ {
+  "node": "Deep head of pronator teres (right)",
+  "blender": "Deep head of pronator teres.r",
+  "label": "Deep head of pronator teres",
+  "side": "right",
+  "group": "forearm"
+ },
+ {
+  "node": "Superficial head of pronator teres (left)",
+  "blender": "Superficial head of pronator teres.l",
+  "label": "Superficial head of pronator teres",
+  "side": "left",
+  "group": "forearm"
+ },
+ {
+  "node": "Deep head of pronator teres (left)",
+  "blender": "Deep head of pronator teres.l",
+  "label": "Deep head of pronator teres",
+  "side": "left",
+  "group": "forearm"
+ },
+ {
+  "node": "Humeral head of flexor carpi ulnaris (right)",
+  "blender": "Humeral head of flexor carpi ulnaris.r",
+  "label": "Humeral head of flexor carpi ulnaris",
+  "side": "right",
+  "group": "forearm"
+ },
+ {
+  "node": "Ulnar head of flexor carpi ulnaris (right)",
+  "blender": "Ulnar head of flexor carpi ulnaris.r",
+  "label": "Ulnar head of flexor carpi ulnaris",
+  "side": "right",
+  "group": "forearm"
+ },
+ {
+  "node": "Humeral head of flexor carpi ulnaris (left)",
+  "blender": "Humeral head of flexor carpi ulnaris.l",
+  "label": "Humeral head of flexor carpi ulnaris",
+  "side": "left",
+  "group": "forearm"
+ },
+ {
+  "node": "Ulnar head of flexor carpi ulnaris (left)",
+  "blender": "Ulnar head of flexor carpi ulnaris.l",
+  "label": "Ulnar head of flexor carpi ulnaris",
+  "side": "left",
+  "group": "forearm"
+ },
+ {
+  "node": "Humero-ulnar head of flexor digitorum superficialis (right)",
+  "blender": "Humero-ulnar head of flexor digitorum superficialis.r",
+  "label": "Humero-ulnar head of flexor digitorum superficialis",
+  "side": "right",
+  "group": "forearm"
+ },
+ {
+  "node": "Humero-ulnar head of flexor digitorum superficialis (left)",
+  "blender": "Humero-ulnar head of flexor digitorum superficialis.l",
+  "label": "Humero-ulnar head of flexor digitorum superficialis",
+  "side": "left",
+  "group": "forearm"
+ },
+ {
+  "node": "Flexor carpi radialis (right)",
+  "blender": "Flexor carpi radialis.r",
+  "label": "Flexor carpi radialis",
+  "side": "right",
+  "group": "forearm"
+ },
+ {
+  "node": "Palmaris longus (right)",
+  "blender": "Palmaris longus muscle.r",
+  "label": "Palmaris longus",
+  "side": "right",
+  "group": "forearm"
+ },
+ {
+  "node": "Flexor carpi radialis (left)",
+  "blender": "Flexor carpi radialis.l",
+  "label": "Flexor carpi radialis",
+  "side": "left",
+  "group": "forearm"
+ },
+ {
+  "node": "Palmaris longus (left)",
+  "blender": "Palmaris longus muscle.l",
+  "label": "Palmaris longus",
+  "side": "left",
+  "group": "forearm"
+ },
+ {
+  "node": "Radial head of flexor digitorum superficialis (right)",
+  "blender": "Radial head of flexor digitorum superficialis.r",
+  "label": "Radial head of flexor digitorum superficialis",
+  "side": "right",
+  "group": "forearm"
+ },
+ {
+  "node": "Flexor digitorum profundus (right)",
+  "blender": "Flexor digitorum profundus.r",
+  "label": "Flexor digitorum profundus",
+  "side": "right",
+  "group": "forearm"
+ },
+ {
+  "node": "Flexor pollicis longus (right)",
+  "blender": "Flexor pollicis longus.r",
+  "label": "Flexor pollicis longus",
+  "side": "right",
+  "group": "forearm"
+ },
+ {
+  "node": "Pronator quadratus (right)",
+  "blender": "Pronator quadratus.r",
+  "label": "Pronator quadratus",
+  "side": "right",
+  "group": "forearm"
+ },
+ {
+  "node": "Radial head of flexor digitorum superficialis (left)",
+  "blender": "Radial head of flexor digitorum superficialis.l",
+  "label": "Radial head of flexor digitorum superficialis",
+  "side": "left",
+  "group": "forearm"
+ },
+ {
+  "node": "Flexor digitorum profundus (left)",
+  "blender": "Flexor digitorum profundus.l",
+  "label": "Flexor digitorum profundus",
+  "side": "left",
+  "group": "forearm"
+ },
+ {
+  "node": "Flexor pollicis longus (left)",
+  "blender": "Flexor pollicis longus.l",
+  "label": "Flexor pollicis longus",
+  "side": "left",
+  "group": "forearm"
+ },
+ {
+  "node": "Pronator quadratus (left)",
+  "blender": "Pronator quadratus.l",
+  "label": "Pronator quadratus",
+  "side": "left",
+  "group": "forearm"
+ },
+ {
+  "node": "Extensor digitorum (right)",
+  "blender": "Extensor digitorum.r",
+  "label": "Extensor digitorum",
+  "side": "right",
+  "group": "forearm"
+ },
+ {
+  "node": "Extensor digitorum (left)",
+  "blender": "Extensor digitorum.l",
+  "label": "Extensor digitorum",
+  "side": "left",
+  "group": "forearm"
+ },
+ {
+  "node": "Ulnar head of extensor carpi ulnaris (right)",
+  "blender": "Ulnar head of extensor carpi ulnaris.r",
+  "label": "Ulnar head of extensor carpi ulnaris",
+  "side": "right",
+  "group": "forearm"
+ },
+ {
+  "node": "Humeral head of extensor carpi ulnaris (right)",
+  "blender": "Humeral head of extensor carpi ulnaris.r",
+  "label": "Humeral head of extensor carpi ulnaris",
+  "side": "right",
+  "group": "forearm"
+ },
+ {
+  "node": "Ulnar head of extensor carpi ulnaris (left)",
+  "blender": "Ulnar head of extensor carpi ulnaris.l",
+  "label": "Ulnar head of extensor carpi ulnaris",
+  "side": "left",
+  "group": "forearm"
+ },
+ {
+  "node": "Humeral head of extensor carpi ulnaris (left)",
+  "blender": "Humeral head of extensor carpi ulnaris.l",
+  "label": "Humeral head of extensor carpi ulnaris",
+  "side": "left",
+  "group": "forearm"
+ },
+ {
+  "node": "Brachioradialis (right)",
+  "blender": "Brachioradialis muscle.r",
+  "label": "Brachioradialis",
+  "side": "right",
+  "group": "forearm"
+ },
+ {
+  "node": "Extensor carpi radialis longus (right)",
+  "blender": "Extensor carpi radialis longus.r",
+  "label": "Extensor carpi radialis longus",
+  "side": "right",
+  "group": "forearm"
+ },
+ {
+  "node": "Extensor carpi radialis brevis (right)",
+  "blender": "Extensor carpi radialis brevis.r",
+  "label": "Extensor carpi radialis brevis",
+  "side": "right",
+  "group": "forearm"
+ },
+ {
+  "node": "Anconeus (right)",
+  "blender": "Anconeus muscle.r",
+  "label": "Anconeus",
+  "side": "right",
+  "group": "triceps"
+ },
+ {
+  "node": "Extensor digiti minimi (right)",
+  "blender": "Extensor digiti minimi.r",
+  "label": "Extensor digiti minimi",
+  "side": "right",
+  "group": "forearm"
+ },
+ {
+  "node": "Brachioradialis (left)",
+  "blender": "Brachioradialis muscle.l",
+  "label": "Brachioradialis",
+  "side": "left",
+  "group": "forearm"
+ },
+ {
+  "node": "Extensor carpi radialis longus (left)",
+  "blender": "Extensor carpi radialis longus.l",
+  "label": "Extensor carpi radialis longus",
+  "side": "left",
+  "group": "forearm"
+ },
+ {
+  "node": "Extensor carpi radialis brevis (left)",
+  "blender": "Extensor carpi radialis brevis.l",
+  "label": "Extensor carpi radialis brevis",
+  "side": "left",
+  "group": "forearm"
+ },
+ {
+  "node": "Anconeus (left)",
+  "blender": "Anconeus muscle.l",
+  "label": "Anconeus",
+  "side": "left",
+  "group": "triceps"
+ },
+ {
+  "node": "Extensor digiti minimi (left)",
+  "blender": "Extensor digiti minimi.l",
+  "label": "Extensor digiti minimi",
+  "side": "left",
+  "group": "forearm"
+ },
+ {
+  "node": "Supinator (right)",
+  "blender": "Supinator.r",
+  "label": "Supinator",
+  "side": "right",
+  "group": "forearm"
+ },
+ {
+  "node": "Supinator (left)",
+  "blender": "Supinator.l",
+  "label": "Supinator",
+  "side": "left",
+  "group": "forearm"
+ },
+ {
+  "node": "Abductor pollicis longus (right)",
+  "blender": "Abductor pollicis longus.r",
+  "label": "Abductor pollicis longus",
+  "side": "right",
+  "group": "forearm"
+ },
+ {
+  "node": "Extensor indicis (right)",
+  "blender": "Extensor indicis.r",
+  "label": "Extensor indicis",
+  "side": "right",
+  "group": "forearm"
+ },
+ {
+  "node": "Extensor pollicis brevis (right)",
+  "blender": "Extensor pollicis brevis.r",
+  "label": "Extensor pollicis brevis",
+  "side": "right",
+  "group": "forearm"
+ },
+ {
+  "node": "Extensor pollicis longus (right)",
+  "blender": "Extensor pollicis longus.r",
+  "label": "Extensor pollicis longus",
+  "side": "right",
+  "group": "forearm"
+ },
+ {
+  "node": "Abductor pollicis longus (left)",
+  "blender": "Abductor pollicis longus.l",
+  "label": "Abductor pollicis longus",
+  "side": "left",
+  "group": "forearm"
+ },
+ {
+  "node": "Extensor indicis (left)",
+  "blender": "Extensor indicis.l",
+  "label": "Extensor indicis",
+  "side": "left",
+  "group": "forearm"
+ },
+ {
+  "node": "Extensor pollicis brevis (left)",
+  "blender": "Extensor pollicis brevis.l",
+  "label": "Extensor pollicis brevis",
+  "side": "left",
+  "group": "forearm"
+ },
+ {
+  "node": "Extensor pollicis longus (left)",
+  "blender": "Extensor pollicis longus.l",
+  "label": "Extensor pollicis longus",
+  "side": "left",
+  "group": "forearm"
+ },
+ {
+  "node": "Superficial head of flexor pollicis brevis (right)",
+  "blender": "Superficial head of flexor pollicis brevis.r",
+  "label": "Superficial head of flexor pollicis brevis",
+  "side": "right",
+  "group": "forearm"
+ },
+ {
+  "node": "Deep head of flexor pollicis brevis (right)",
+  "blender": "Deep head of flexor pollicis brevis.r",
+  "label": "Deep head of flexor pollicis brevis",
+  "side": "right",
+  "group": "forearm"
+ },
+ {
+  "node": "Superficial head of flexor pollicis brevis (left)",
+  "blender": "Superficial head of flexor pollicis brevis.l",
+  "label": "Superficial head of flexor pollicis brevis",
+  "side": "left",
+  "group": "forearm"
+ },
+ {
+  "node": "Deep head of flexor pollicis brevis (left)",
+  "blender": "Deep head of flexor pollicis brevis.l",
+  "label": "Deep head of flexor pollicis brevis",
+  "side": "left",
+  "group": "forearm"
+ },
+ {
+  "node": "Oblique head of adductor pollicis (right)",
+  "blender": "Oblique head of adductor pollicis.r",
+  "label": "Oblique head of adductor pollicis",
+  "side": "right",
+  "group": "other"
+ },
+ {
+  "node": "Transverse head of adductor pollicis (right)",
+  "blender": "Transverse head of adductor pollicis.r",
+  "label": "Transverse head of adductor pollicis",
+  "side": "right",
+  "group": "other"
+ },
+ {
+  "node": "Oblique head of adductor pollicis (left)",
+  "blender": "Oblique head of adductor pollicis.l",
+  "label": "Oblique head of adductor pollicis",
+  "side": "left",
+  "group": "other"
+ },
+ {
+  "node": "Transverse head of adductor pollicis (left)",
+  "blender": "Transverse head of adductor pollicis.l",
+  "label": "Transverse head of adductor pollicis",
+  "side": "left",
+  "group": "other"
+ },
+ {
+  "node": "Abductor pollicis brevis (right)",
+  "blender": "Abductor pollicis brevis.r",
+  "label": "Abductor pollicis brevis",
+  "side": "right",
+  "group": "forearm"
+ },
+ {
+  "node": "Opponens pollicis (right)",
+  "blender": "Opponens pollicis muscle.r",
+  "label": "Opponens pollicis",
+  "side": "right",
+  "group": "other"
+ },
+ {
+  "node": "Abductor digiti minimi of hand (right)",
+  "blender": "Abductor digiti minimi of hand.r",
+  "label": "Abductor digiti minimi of hand",
+  "side": "right",
+  "group": "other"
+ },
+ {
+  "node": "Flexor digiti minimi of hand (right)",
+  "blender": "Flexor digiti minimi of hand.r",
+  "label": "Flexor digiti minimi of hand",
+  "side": "right",
+  "group": "other"
+ },
+ {
+  "node": "Opponens digiti minimi muscle of hand (right)",
+  "blender": "Opponens digiti minimi muscle of hand.r",
+  "label": "Opponens digiti minimi muscle of hand",
+  "side": "right",
+  "group": "other"
+ },
+ {
+  "node": "Lumbrical muscles of hand (right)",
+  "blender": "Lumbrical muscles of hand.r",
+  "label": "Lumbrical muscles of hand",
+  "side": "right",
+  "group": "other"
+ },
+ {
+  "node": "Dorsal interossei muscles of hand (right)",
+  "blender": "Dorsal interossei muscles of hand.r",
+  "label": "Dorsal interossei muscles of hand",
+  "side": "right",
+  "group": "other"
+ },
+ {
+  "node": "Palmar interossei muscles (right)",
+  "blender": "Palmar interossei muscles.r",
+  "label": "Palmar interossei muscles",
+  "side": "right",
+  "group": "other"
+ },
+ {
+  "node": "Abductor pollicis brevis (left)",
+  "blender": "Abductor pollicis brevis.l",
+  "label": "Abductor pollicis brevis",
+  "side": "left",
+  "group": "forearm"
+ },
+ {
+  "node": "Opponens pollicis (left)",
+  "blender": "Opponens pollicis muscle.l",
+  "label": "Opponens pollicis",
+  "side": "left",
+  "group": "other"
+ },
+ {
+  "node": "Abductor digiti minimi of hand (left)",
+  "blender": "Abductor digiti minimi of hand.l",
+  "label": "Abductor digiti minimi of hand",
+  "side": "left",
+  "group": "other"
+ },
+ {
+  "node": "Flexor digiti minimi of hand (left)",
+  "blender": "Flexor digiti minimi of hand.l",
+  "label": "Flexor digiti minimi of hand",
+  "side": "left",
+  "group": "other"
+ },
+ {
+  "node": "Opponens digiti minimi muscle of hand (left)",
+  "blender": "Opponens digiti minimi muscle of hand.l",
+  "label": "Opponens digiti minimi muscle of hand",
+  "side": "left",
+  "group": "other"
+ },
+ {
+  "node": "Lumbrical muscles of hand (left)",
+  "blender": "Lumbrical muscles of hand.l",
+  "label": "Lumbrical muscles of hand",
+  "side": "left",
+  "group": "other"
+ },
+ {
+  "node": "Dorsal interossei muscles of hand (left)",
+  "blender": "Dorsal interossei muscles of hand.l",
+  "label": "Dorsal interossei muscles of hand",
+  "side": "left",
+  "group": "other"
+ },
+ {
+  "node": "Palmar interossei muscles (left)",
+  "blender": "Palmar interossei muscles.l",
+  "label": "Palmar interossei muscles",
+  "side": "left",
+  "group": "other"
+ },
+ {
+  "node": "Iliacus (right)",
+  "blender": "Iliacus muscle.r",
+  "label": "Iliacus",
+  "side": "right",
+  "group": "hips"
+ },
+ {
+  "node": "Psoas major (right)",
+  "blender": "Psoas major.r",
+  "label": "Psoas major",
+  "side": "right",
+  "group": "hips"
+ },
+ {
+  "node": "Iliacus (left)",
+  "blender": "Iliacus muscle.l",
+  "label": "Iliacus",
+  "side": "left",
+  "group": "hips"
+ },
+ {
+  "node": "Psoas major (left)",
+  "blender": "Psoas major.l",
+  "label": "Psoas major",
+  "side": "left",
+  "group": "hips"
+ },
+ {
+  "node": "Gluteus medius (right)",
+  "blender": "Gluteus medius muscle.r",
+  "label": "Gluteus medius",
+  "side": "right",
+  "group": "glutes"
+ },
+ {
+  "node": "Gluteus maximus (right)",
+  "blender": "Gluteus maximus muscle.r",
+  "label": "Gluteus maximus",
+  "side": "right",
+  "group": "glutes"
+ },
+ {
+  "node": "Gluteus minimus (right)",
+  "blender": "Gluteus minimus muscle.r",
+  "label": "Gluteus minimus",
+  "side": "right",
+  "group": "glutes"
+ },
+ {
+  "node": "Tensor fasciae latae (right)",
+  "blender": "Tensor fasciae latae.r",
+  "label": "Tensor fasciae latae",
+  "side": "right",
+  "group": "hips"
+ },
+ {
+  "node": "Gluteus medius (left)",
+  "blender": "Gluteus medius muscle.l",
+  "label": "Gluteus medius",
+  "side": "left",
+  "group": "glutes"
+ },
+ {
+  "node": "Gluteus maximus (left)",
+  "blender": "Gluteus maximus muscle.l",
+  "label": "Gluteus maximus",
+  "side": "left",
+  "group": "glutes"
+ },
+ {
+  "node": "Gluteus minimus (left)",
+  "blender": "Gluteus minimus muscle.l",
+  "label": "Gluteus minimus",
+  "side": "left",
+  "group": "glutes"
+ },
+ {
+  "node": "Tensor fasciae latae (left)",
+  "blender": "Tensor fasciae latae.l",
+  "label": "Tensor fasciae latae",
+  "side": "left",
+  "group": "hips"
+ },
+ {
+  "node": "Piriformis (right)",
+  "blender": "Piriformis muscle.r",
+  "label": "Piriformis",
+  "side": "right",
+  "group": "hips"
+ },
+ {
+  "node": "Quadratus femoris (right)",
+  "blender": "Quadratus femoris muscle.r",
+  "label": "Quadratus femoris",
+  "side": "right",
+  "group": "hips"
+ },
+ {
+  "node": "Inferior gemellus (right)",
+  "blender": "Inferior gemellus muscle.r",
+  "label": "Inferior gemellus",
+  "side": "right",
+  "group": "hips"
+ },
+ {
+  "node": "Obturator internus (right)",
+  "blender": "Obturator internus.r",
+  "label": "Obturator internus",
+  "side": "right",
+  "group": "hips"
+ },
+ {
+  "node": "Superior gemellus (right)",
+  "blender": "Superior gemellus muscle.r",
+  "label": "Superior gemellus",
+  "side": "right",
+  "group": "hips"
+ },
+ {
+  "node": "Piriformis (left)",
+  "blender": "Piriformis muscle.l",
+  "label": "Piriformis",
+  "side": "left",
+  "group": "hips"
+ },
+ {
+  "node": "Quadratus femoris (left)",
+  "blender": "Quadratus femoris muscle.l",
+  "label": "Quadratus femoris",
+  "side": "left",
+  "group": "hips"
+ },
+ {
+  "node": "Inferior gemellus (left)",
+  "blender": "Inferior gemellus muscle.l",
+  "label": "Inferior gemellus",
+  "side": "left",
+  "group": "hips"
+ },
+ {
+  "node": "Obturator internus (left)",
+  "blender": "Obturator internus.l",
+  "label": "Obturator internus",
+  "side": "left",
+  "group": "hips"
+ },
+ {
+  "node": "Superior gemellus (left)",
+  "blender": "Superior gemellus muscle.l",
+  "label": "Superior gemellus",
+  "side": "left",
+  "group": "hips"
+ },
+ {
+  "node": "Rectus femoris (right)",
+  "blender": "Rectus femoris muscle.r",
+  "label": "Rectus femoris",
+  "side": "right",
+  "group": "quads"
+ },
+ {
+  "node": "Vastus lateralis (right)",
+  "blender": "Vastus lateralis muscle.r",
+  "label": "Vastus lateralis",
+  "side": "right",
+  "group": "quads"
+ },
+ {
+  "node": "Vastus medialis (right)",
+  "blender": "Vastus medialis muscle.r",
+  "label": "Vastus medialis",
+  "side": "right",
+  "group": "quads"
+ },
+ {
+  "node": "Vastus intermedius (right)",
+  "blender": "Vastus intermedius muscle.r",
+  "label": "Vastus intermedius",
+  "side": "right",
+  "group": "quads"
+ },
+ {
+  "node": "Rectus femoris (left)",
+  "blender": "Rectus femoris muscle.l",
+  "label": "Rectus femoris",
+  "side": "left",
+  "group": "quads"
+ },
+ {
+  "node": "Vastus lateralis (left)",
+  "blender": "Vastus lateralis muscle.l",
+  "label": "Vastus lateralis",
+  "side": "left",
+  "group": "quads"
+ },
+ {
+  "node": "Vastus medialis (left)",
+  "blender": "Vastus medialis muscle.l",
+  "label": "Vastus medialis",
+  "side": "left",
+  "group": "quads"
+ },
+ {
+  "node": "Vastus intermedius (left)",
+  "blender": "Vastus intermedius muscle.l",
+  "label": "Vastus intermedius",
+  "side": "left",
+  "group": "quads"
+ },
+ {
+  "node": "Sartorius (right)",
+  "blender": "Sartorius muscle.r",
+  "label": "Sartorius",
+  "side": "right",
+  "group": "other"
+ },
+ {
+  "node": "Sartorius (left)",
+  "blender": "Sartorius muscle.l",
+  "label": "Sartorius",
+  "side": "left",
+  "group": "other"
+ },
+ {
+  "node": "Adductor magnus (right)",
+  "blender": "Adductor magnus.r",
+  "label": "Adductor magnus",
+  "side": "right",
+  "group": "adductors"
+ },
+ {
+  "node": "Adductor longus (right)",
+  "blender": "Adductor longus.r",
+  "label": "Adductor longus",
+  "side": "right",
+  "group": "adductors"
+ },
+ {
+  "node": "Pectineus (right)",
+  "blender": "Pectineus muscle.r",
+  "label": "Pectineus",
+  "side": "right",
+  "group": "adductors"
+ },
+ {
+  "node": "Adductor brevis (right)",
+  "blender": "Adductor brevis.r",
+  "label": "Adductor brevis",
+  "side": "right",
+  "group": "adductors"
+ },
+ {
+  "node": "(Adductor minimus) (right)",
+  "blender": "(Adductor minimus).r",
+  "label": "(Adductor minimus)",
+  "side": "right",
+  "group": "adductors"
+ },
+ {
+  "node": "Gracilis (right)",
+  "blender": "Gracilis muscle.r",
+  "label": "Gracilis",
+  "side": "right",
+  "group": "adductors"
+ },
+ {
+  "node": "Obturator externus (right)",
+  "blender": "Obturator externus.r",
+  "label": "Obturator externus",
+  "side": "right",
+  "group": "hips"
+ },
+ {
+  "node": "Adductor magnus (left)",
+  "blender": "Adductor magnus.l",
+  "label": "Adductor magnus",
+  "side": "left",
+  "group": "adductors"
+ },
+ {
+  "node": "Adductor longus (left)",
+  "blender": "Adductor longus.l",
+  "label": "Adductor longus",
+  "side": "left",
+  "group": "adductors"
+ },
+ {
+  "node": "Pectineus (left)",
+  "blender": "Pectineus muscle.l",
+  "label": "Pectineus",
+  "side": "left",
+  "group": "adductors"
+ },
+ {
+  "node": "Adductor brevis (left)",
+  "blender": "Adductor brevis.l",
+  "label": "Adductor brevis",
+  "side": "left",
+  "group": "adductors"
+ },
+ {
+  "node": "(Adductor minimus) (left)",
+  "blender": "(Adductor minimus).l",
+  "label": "(Adductor minimus)",
+  "side": "left",
+  "group": "adductors"
+ },
+ {
+  "node": "Gracilis (left)",
+  "blender": "Gracilis muscle.l",
+  "label": "Gracilis",
+  "side": "left",
+  "group": "adductors"
+ },
+ {
+  "node": "Obturator externus (left)",
+  "blender": "Obturator externus.l",
+  "label": "Obturator externus",
+  "side": "left",
+  "group": "hips"
+ },
+ {
+  "node": "Long head of biceps femoris (right)",
+  "blender": "Long head of biceps femoris.r",
+  "label": "Long head of biceps femoris",
+  "side": "right",
+  "group": "hamstrings"
+ },
+ {
+  "node": "Short head of biceps femoris (right)",
+  "blender": "Short head of biceps femoris.r",
+  "label": "Short head of biceps femoris",
+  "side": "right",
+  "group": "hamstrings"
+ },
+ {
+  "node": "Long head of biceps femoris (left)",
+  "blender": "Long head of biceps femoris.l",
+  "label": "Long head of biceps femoris",
+  "side": "left",
+  "group": "hamstrings"
+ },
+ {
+  "node": "Short head of biceps femoris (left)",
+  "blender": "Short head of biceps femoris.l",
+  "label": "Short head of biceps femoris",
+  "side": "left",
+  "group": "hamstrings"
+ },
+ {
+  "node": "Semimembranosus (right)",
+  "blender": "Semimembranosus muscle.r",
+  "label": "Semimembranosus",
+  "side": "right",
+  "group": "hamstrings"
+ },
+ {
+  "node": "Semitendinosus (right)",
+  "blender": "Semitendinosus muscle.r",
+  "label": "Semitendinosus",
+  "side": "right",
+  "group": "hamstrings"
+ },
+ {
+  "node": "Semimembranosus (left)",
+  "blender": "Semimembranosus muscle.l",
+  "label": "Semimembranosus",
+  "side": "left",
+  "group": "hamstrings"
+ },
+ {
+  "node": "Semitendinosus (left)",
+  "blender": "Semitendinosus muscle.l",
+  "label": "Semitendinosus",
+  "side": "left",
+  "group": "hamstrings"
+ },
+ {
+  "node": "Extensor digitorum longus (right)",
+  "blender": "Extensor digitorum longus.r",
+  "label": "Extensor digitorum longus",
+  "side": "right",
+  "group": "other"
+ },
+ {
+  "node": "Extensor digitorum longus (left)",
+  "blender": "Extensor digitorum longus.l",
+  "label": "Extensor digitorum longus",
+  "side": "left",
+  "group": "other"
+ },
+ {
+  "node": "Tibialis anterior (right)",
+  "blender": "Tibialis anterior muscle.r",
+  "label": "Tibialis anterior",
+  "side": "right",
+  "group": "calves"
+ },
+ {
+  "node": "Fibularis tertius (right)",
+  "blender": "Fibularis tertius muscle.r",
+  "label": "Fibularis tertius",
+  "side": "right",
+  "group": "calves"
+ },
+ {
+  "node": "Extensor hallucis longus (right)",
+  "blender": "Extensor hallucis longus.r",
+  "label": "Extensor hallucis longus",
+  "side": "right",
+  "group": "other"
+ },
+ {
+  "node": "Tibialis anterior (left)",
+  "blender": "Tibialis anterior muscle.l",
+  "label": "Tibialis anterior",
+  "side": "left",
+  "group": "calves"
+ },
+ {
+  "node": "Fibularis tertius (left)",
+  "blender": "Fibularis tertius muscle.l",
+  "label": "Fibularis tertius",
+  "side": "left",
+  "group": "calves"
+ },
+ {
+  "node": "Extensor hallucis longus (left)",
+  "blender": "Extensor hallucis longus.l",
+  "label": "Extensor hallucis longus",
+  "side": "left",
+  "group": "other"
+ },
+ {
+  "node": "Fibularis longus (right)",
+  "blender": "Fibularis longus muscle.r",
+  "label": "Fibularis longus",
+  "side": "right",
+  "group": "calves"
+ },
+ {
+  "node": "Fibularis brevis (right)",
+  "blender": "Fibularis brevis muscle.r",
+  "label": "Fibularis brevis",
+  "side": "right",
+  "group": "calves"
+ },
+ {
+  "node": "Fibularis longus (left)",
+  "blender": "Fibularis longus muscle.l",
+  "label": "Fibularis longus",
+  "side": "left",
+  "group": "calves"
+ },
+ {
+  "node": "Fibularis brevis (left)",
+  "blender": "Fibularis brevis muscle.l",
+  "label": "Fibularis brevis",
+  "side": "left",
+  "group": "calves"
+ },
+ {
+  "node": "Lateral head of gastrocnemius (right)",
+  "blender": "Lateral head of gastrocnemius.r",
+  "label": "Lateral head of gastrocnemius",
+  "side": "right",
+  "group": "calves"
+ },
+ {
+  "node": "Medial head of gastrocnemius (right)",
+  "blender": "Medial head of gastrocnemius.r",
+  "label": "Medial head of gastrocnemius",
+  "side": "right",
+  "group": "calves"
+ },
+ {
+  "node": "Lateral head of gastrocnemius (left)",
+  "blender": "Lateral head of gastrocnemius.l",
+  "label": "Lateral head of gastrocnemius",
+  "side": "left",
+  "group": "calves"
+ },
+ {
+  "node": "Medial head of gastrocnemius (left)",
+  "blender": "Medial head of gastrocnemius.l",
+  "label": "Medial head of gastrocnemius",
+  "side": "left",
+  "group": "calves"
+ },
+ {
+  "node": "Soleus (right)",
+  "blender": "Soleus muscle.r",
+  "label": "Soleus",
+  "side": "right",
+  "group": "calves"
+ },
+ {
+  "node": "Soleus (left)",
+  "blender": "Soleus muscle.l",
+  "label": "Soleus",
+  "side": "left",
+  "group": "calves"
+ },
+ {
+  "node": "Plantaris (right)",
+  "blender": "Plantaris muscle.r",
+  "label": "Plantaris",
+  "side": "right",
+  "group": "calves"
+ },
+ {
+  "node": "Plantaris (left)",
+  "blender": "Plantaris muscle.l",
+  "label": "Plantaris",
+  "side": "left",
+  "group": "calves"
+ },
+ {
+  "node": "Flexor digitorum longus (right)",
+  "blender": "Flexor digitorum longus.r",
+  "label": "Flexor digitorum longus",
+  "side": "right",
+  "group": "other"
+ },
+ {
+  "node": "Popliteus (right)",
+  "blender": "Popliteus muscle.r",
+  "label": "Popliteus",
+  "side": "right",
+  "group": "calves"
+ },
+ {
+  "node": "Tibialis posterior (right)",
+  "blender": "Tibialis posterior muscle.r",
+  "label": "Tibialis posterior",
+  "side": "right",
+  "group": "calves"
+ },
+ {
+  "node": "Flexor hallucis longus (right)",
+  "blender": "Flexor hallucis longus.r",
+  "label": "Flexor hallucis longus",
+  "side": "right",
+  "group": "other"
+ },
+ {
+  "node": "Flexor digitorum longus (left)",
+  "blender": "Flexor digitorum longus.l",
+  "label": "Flexor digitorum longus",
+  "side": "left",
+  "group": "other"
+ },
+ {
+  "node": "Popliteus (left)",
+  "blender": "Popliteus muscle.l",
+  "label": "Popliteus",
+  "side": "left",
+  "group": "calves"
+ },
+ {
+  "node": "Tibialis posterior (left)",
+  "blender": "Tibialis posterior muscle.l",
+  "label": "Tibialis posterior",
+  "side": "left",
+  "group": "calves"
+ },
+ {
+  "node": "Flexor hallucis longus (left)",
+  "blender": "Flexor hallucis longus.l",
+  "label": "Flexor hallucis longus",
+  "side": "left",
+  "group": "other"
+ },
+ {
+  "node": "Medial head of flexor hallucis brevis (right)",
+  "blender": "Medial head of flexor hallucis brevis.r",
+  "label": "Medial head of flexor hallucis brevis",
+  "side": "right",
+  "group": "other"
+ },
+ {
+  "node": "Lateral head of flexor hallucis brevis (right)",
+  "blender": "Lateral head of flexor hallucis brevis.r",
+  "label": "Lateral head of flexor hallucis brevis",
+  "side": "right",
+  "group": "other"
+ },
+ {
+  "node": "Medial head of flexor hallucis brevis (left)",
+  "blender": "Medial head of flexor hallucis brevis.l",
+  "label": "Medial head of flexor hallucis brevis",
+  "side": "left",
+  "group": "other"
+ },
+ {
+  "node": "Lateral head of flexor hallucis brevis (left)",
+  "blender": "Lateral head of flexor hallucis brevis.l",
+  "label": "Lateral head of flexor hallucis brevis",
+  "side": "left",
+  "group": "other"
+ },
+ {
+  "node": "Oblique head of adductor hallucis (right)",
+  "blender": "Oblique head of adductor hallucis.r",
+  "label": "Oblique head of adductor hallucis",
+  "side": "right",
+  "group": "other"
+ },
+ {
+  "node": "Transverse head of adductor hallucis (right)",
+  "blender": "Transverse head of adductor hallucis.r",
+  "label": "Transverse head of adductor hallucis",
+  "side": "right",
+  "group": "other"
+ },
+ {
+  "node": "Oblique head of adductor hallucis (left)",
+  "blender": "Oblique head of adductor hallucis.l",
+  "label": "Oblique head of adductor hallucis",
+  "side": "left",
+  "group": "other"
+ },
+ {
+  "node": "Transverse head of adductor hallucis (left)",
+  "blender": "Transverse head of adductor hallucis.l",
+  "label": "Transverse head of adductor hallucis",
+  "side": "left",
+  "group": "other"
+ },
+ {
+  "node": "Abductor digiti minimi of foot (right)",
+  "blender": "Abductor digiti minimi of foot.r",
+  "label": "Abductor digiti minimi of foot",
+  "side": "right",
+  "group": "other"
+ },
+ {
+  "node": "Abductor digiti minimi of foot (left)",
+  "blender": "Abductor digiti minimi of foot.l",
+  "label": "Abductor digiti minimi of foot",
+  "side": "left",
+  "group": "other"
+ },
+ {
+  "node": "Abductor hallucis (right)",
+  "blender": "Abductor hallucis.r",
+  "label": "Abductor hallucis",
+  "side": "right",
+  "group": "other"
+ },
+ {
+  "node": "Extensor digitorum brevis (right)",
+  "blender": "Extensor digitorum brevis.r",
+  "label": "Extensor digitorum brevis",
+  "side": "right",
+  "group": "other"
+ },
+ {
+  "node": "Extensor hallucis brevis (right)",
+  "blender": "Extensor hallucis brevis.r",
+  "label": "Extensor hallucis brevis",
+  "side": "right",
+  "group": "other"
+ },
+ {
+  "node": "Dorsal interossei muscles of foot (right)",
+  "blender": "Dorsal interossei muscles of foot.r",
+  "label": "Dorsal interossei muscles of foot",
+  "side": "right",
+  "group": "other"
+ },
+ {
+  "node": "Flexor digitorum brevis (right)",
+  "blender": "Flexor digitorum brevis.r",
+  "label": "Flexor digitorum brevis",
+  "side": "right",
+  "group": "other"
+ },
+ {
+  "node": "Flexor digiti minimi of foot (right)",
+  "blender": "Flexor digiti minimi of foot.r",
+  "label": "Flexor digiti minimi of foot",
+  "side": "right",
+  "group": "other"
+ },
+ {
+  "node": "Lumbrical muscles of foot (right)",
+  "blender": "Lumbrical muscles of foot.r",
+  "label": "Lumbrical muscles of foot",
+  "side": "right",
+  "group": "other"
+ },
+ {
+  "node": "(Opponens digiti minimi muscle of foot) (right)",
+  "blender": "(Opponens digiti minimi muscle of foot).r",
+  "label": "(Opponens digiti minimi muscle of foot)",
+  "side": "right",
+  "group": "other"
+ },
+ {
+  "node": "Plantar interossei muscles (right)",
+  "blender": "Plantar interossei muscles.r",
+  "label": "Plantar interossei muscles",
+  "side": "right",
+  "group": "other"
+ },
+ {
+  "node": "Quadratus plantae (right)",
+  "blender": "Quadratus plantae muscle.r",
+  "label": "Quadratus plantae",
+  "side": "right",
+  "group": "other"
+ },
+ {
+  "node": "Abductor hallucis (left)",
+  "blender": "Abductor hallucis.l",
+  "label": "Abductor hallucis",
+  "side": "left",
+  "group": "other"
+ },
+ {
+  "node": "Extensor digitorum brevis (left)",
+  "blender": "Extensor digitorum brevis.l",
+  "label": "Extensor digitorum brevis",
+  "side": "left",
+  "group": "other"
+ },
+ {
+  "node": "Extensor hallucis brevis (left)",
+  "blender": "Extensor hallucis brevis.l",
+  "label": "Extensor hallucis brevis",
+  "side": "left",
+  "group": "other"
+ },
+ {
+  "node": "Dorsal interossei muscles of foot (left)",
+  "blender": "Dorsal interossei muscles of foot.l",
+  "label": "Dorsal interossei muscles of foot",
+  "side": "left",
+  "group": "other"
+ },
+ {
+  "node": "Flexor digitorum brevis (left)",
+  "blender": "Flexor digitorum brevis.l",
+  "label": "Flexor digitorum brevis",
+  "side": "left",
+  "group": "other"
+ },
+ {
+  "node": "Flexor digiti minimi of foot (left)",
+  "blender": "Flexor digiti minimi of foot.l",
+  "label": "Flexor digiti minimi of foot",
+  "side": "left",
+  "group": "other"
+ },
+ {
+  "node": "Lumbrical muscles of foot (left)",
+  "blender": "Lumbrical muscles of foot.l",
+  "label": "Lumbrical muscles of foot",
+  "side": "left",
+  "group": "other"
+ },
+ {
+  "node": "(Opponens digiti minimi muscle of foot) (left)",
+  "blender": "(Opponens digiti minimi muscle of foot).l",
+  "label": "(Opponens digiti minimi muscle of foot)",
+  "side": "left",
+  "group": "other"
+ },
+ {
+  "node": "Plantar interossei muscles (left)",
+  "blender": "Plantar interossei muscles.l",
+  "label": "Plantar interossei muscles",
+  "side": "left",
+  "group": "other"
+ },
+ {
+  "node": "Quadratus plantae (left)",
+  "blender": "Quadratus plantae muscle.l",
+  "label": "Quadratus plantae",
+  "side": "left",
+  "group": "other"
+ },
+ {
+  "node": "External anal sphincter (right)",
+  "blender": "External anal sphincter.r",
+  "label": "External anal sphincter",
+  "side": "right",
+  "group": "other"
+ },
+ {
+  "node": "External anal sphincter (left)",
+  "blender": "External anal sphincter.l",
+  "label": "External anal sphincter",
+  "side": "left",
+  "group": "other"
+ }
+]

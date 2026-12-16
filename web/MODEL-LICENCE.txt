@@ -1,0 +1,45 @@
+# Model credits and licence
+
+The 3D muscles on this page are a modified part of the Z-Anatomy human model.
+
+## Sources
+
+- **Z-Anatomy**, by Gauthier Kervyn (design, 3D, anatomy) and Marcin Zielinski (Python). Licence CC BY-SA 4.0 for content shared before 2027, as stated in the project's Z-LICENSE document (read 12 Dec 2026). Repository: https://github.com/Z-Anatomy/Models-of-human-anatomy. Licence text: https://creativecommons.org/licenses/by-sa/4.0/
+- **BodyParts3D**, The Database Center for Life Science. Licence CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Z-Anatomy's human model is derived from it.
+- Copy used: `Z-Anatomy.zip` from the repository's main branch, 86,734,957 bytes, cloned 12 Dec 2026.
+
+Required credit: "BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International".
+
+## Changes made
+
+- Kept only the muscle meshes from the "4: Muscular system" collection: 464 parts, left and right counted separately.
+- Dropped bursae, fasciae, tendons, tendon sheaths, septa, retinacula, ligaments and every other body system. The inner ear and kidney models, which carry non-commercial terms, are not included.
+- Reduced each mesh to about 29% of its vertices with Blender's Decimate modifier (259,788 vertices in Blender; the GLB holds 308,630 because export splits vertices at normal seams).
+- Renamed each part as "name (side)" and grouped the parts to match the guide's exercise muscle lists.
+- Marked each vertex that lies on a face Z-Anatomy gives its "Tendon" or "Fascia" material (the `_TENDON` value in the GLB), so the page can draw tendon paler than muscle. The page works out fibre direction itself from each part's shape.
+
+The script that made the model is `tools/export_muscles.py`.
+
+## Rendered exercise clips
+
+Every `clips/<exercise>-dark.mp4` and `clips/<exercise>-light.mp4`, and their posters, is a render of a modified Z-Anatomy model: muscles, separate tendon parts (tendons, aponeuroses, the iliotibial tract, retinacula, ligaments), bones and eyes, at full detail.
+
+Our own work, all of it:
+
+- The rig, including a forearm twist bone, two finger joints and a shoulder girdle bone (clavicle and scapula) that lifts when the arm goes overhead. Built by `tools/build_squat.py`.
+- The skin weights, from `tools/skin.py`.
+- The motion, taken from this guide's own `poses.js` by `tools/pose_frames.cjs` and fitted to the rig by `tools/build_clip.py`.
+- The materials and the main and helping colours, set from `muscles.js`.
+- The props (push-up handles, bench, band), lights and cameras.
+
+The clips were made in Blender 5.3 and rendered with Cycles, run in order by `tools/make_clips.sh`. No other model, rig or animation was used. The clips are adaptations under the same CC BY-SA 4.0 licence.
+
+The iPhone app icon (`ios/MuscleLamp/Assets.xcassets`) is made from the squat poster and carries the same licence.
+
+## Share-alike
+
+The modified model, `model/muscles.glb`, is shared under CC BY-SA 4.0. Z-Anatomy's licence note says an app built to read the model is a derivative too, as are exported pictures and videos. If this page or a render of it is shared, share it under CC BY-SA 4.0 with this credit. Z-Anatomy content shared from 2027 is CC BY-NC-SA 4.0 (non-commercial). This copy was taken before that, so the maintainer reads it as still CC BY-SA 4.0. That reading has not been confirmed by Z-Anatomy.
+
+## Code
+
+three.js r149 is MIT licensed. See `vendor/three/LICENSE`.

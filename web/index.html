@@ -1,0 +1,163 @@
+<!doctype html>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<title>Muscle Lamp</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+/* Layout: one column for a phone. Day screen lists the session. Session screen is name, figure, target, cues, and one big button fixed at the bottom.
+   Red and amber mean muscles only; cobalt means "tap here". */
+:root { --bg:#eef1f4; --panel:#ffffff; --ink:#111a22; --muted:#4d5b68; --line:#d3dbe3; --accent:#1c4fd8; --on-accent:#ffffff;
+  --prim:#d6342c; --sec:#eda100; --fig:#aab4bd; --fig-far:#76838f; --band:#202b35; --prop:#5f6c77; --floor:#d3dae1; --unused:#d6dde4; --mm-body:#bcc6cf;
+  --display:'Barlow Condensed','Arial Narrow',sans-serif; --text:'Barlow',system-ui,sans-serif }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#0f151b; --panel:#18212a; --ink:#e8eef3; --muted:#a3b3c0; --line:#2b3844; --accent:#82a8ff; --on-accent:#08142d; --prim:#ff5a4f; --sec:#ffbb2e; --fig:#8895a1; --fig-far:#5b6874; --band:#eef3f7; --prop:#566470; --floor:#222d37; --unused:#455360; --mm-body:#2c3945; color-scheme:dark } }
+:root[data-theme="dark"] { --bg:#0f151b; --panel:#18212a; --ink:#e8eef3; --muted:#a3b3c0; --line:#2b3844; --accent:#82a8ff; --on-accent:#08142d; --prim:#ff5a4f; --sec:#ffbb2e; --fig:#8895a1; --fig-far:#5b6874; --band:#eef3f7; --prop:#566470; --floor:#222d37; --unused:#455360; --mm-body:#2c3945; color-scheme:dark }
+* { box-sizing:border-box }
+/* several elements below set display:flex or grid, which would otherwise beat the hidden attribute */
+[hidden] { display:none !important }
+body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.45 var(--text); padding-block:12px 24px; padding-left:max(16px,env(safe-area-inset-left,0px)); padding-right:max(16px,env(safe-area-inset-right,0px)) }
+main { max-width:520px; margin:0 auto }
+h1 { font:700 30px/1.05 var(--display); margin:0 }
+h2 { font:700 30px/1.05 var(--display); margin:0; text-wrap:balance }
+h3 { font:700 22px/1.15 var(--display); margin:0; text-wrap:balance }
+p { margin:0 }
+.muted { color:var(--muted) }
+.stack { display:flex; flex-direction:column; gap:12px }
+.card { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:14px; min-width:0 }
+button, input { font:600 16px var(--text); color:var(--ink) }
+button { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:11px 14px; min-height:46px; cursor:pointer; touch-action:manipulation }
+button.go { background:var(--accent); border-color:var(--accent); color:var(--on-accent); font:700 24px var(--display); min-height:60px; width:100% }
+button[aria-pressed="true"] { border-color:var(--accent); box-shadow:inset 0 0 0 2px var(--accent) }
+button:disabled { opacity:.4; cursor:default }
+button:focus-visible, input:focus-visible, summary:focus-visible { outline:3px solid var(--accent); outline-offset:2px }
+.datebar { display:grid; grid-template-columns:48px minmax(0,1fr) 48px; gap:8px; align-items:stretch }
+.datebar input { -webkit-appearance:none; appearance:none; box-sizing:border-box; width:100%; min-width:0; min-height:48px; text-align:center; background:var(--panel); border:1px solid var(--line); border-radius:10px }
+.moves { list-style:none; margin:10px 0 12px; padding:0 }
+.moves li { display:flex; justify-content:space-between; gap:12px; padding:9px 0; border-top:1px solid var(--line) }
+.moves li span:last-child { color:var(--muted); text-align:right; font-variant-numeric:tabular-nums }
+.set-row { display:flex; justify-content:space-between; align-items:center; gap:10px; padding:8px 0; flex-wrap:wrap }
+.step { display:flex; align-items:center; gap:8px }
+.step button { width:48px; padding:0; font-size:22px }
+.step output { min-width:56px; text-align:center; font:700 26px var(--display); font-variant-numeric:tabular-nums }
+.seg { display:flex; gap:6px; flex-wrap:wrap }
+.check { display:flex; gap:10px; align-items:flex-start; padding:6px 0 12px }
+.check input { width:22px; height:22px; flex:none }
+summary { cursor:pointer; font-weight:600; min-height:32px }
+details p { margin-top:8px; color:var(--muted) }
+.topline { display:flex; justify-content:space-between; align-items:center; gap:8px }
+.topline button { min-height:40px; padding:7px 12px; font-size:14px }
+.progress { display:flex; gap:2px; height:6px; margin:10px 0 }
+.progress i { flex:1; background:var(--line); border-radius:2px }
+.progress i.done { background:var(--ink) }
+.progress i.now { background:var(--accent) }
+.stage { background:var(--panel); border:1px solid var(--line); border-radius:12px; overflow:hidden; margin-top:8px }
+#view { display:block; width:100%; height:min(36vh, 340px); min-height:210px; touch-action:pan-y; cursor:grab }
+.clip { display:block; width:100%; height:min(46vh, 430px); min-height:260px; object-fit:contain; background:var(--panel) }
+.views { display:flex; gap:4px; padding:6px; border-top:1px solid var(--line) }
+.views button { flex:1; min-height:36px; padding:4px 2px; font-size:13px; border-radius:7px }
+.now-row { display:grid; grid-template-columns:minmax(0,1fr); gap:10px; align-items:center; margin-top:10px }
+a { color:var(--accent) }
+.mbox { background:var(--panel); border:1px solid var(--line); border-radius:12px; overflow:hidden; margin-top:10px }
+.m3d canvas { display:block; width:100%; height:min(56vh, 460px); min-height:260px; cursor:grab }
+.mcap { padding:10px 12px 0; min-height:3.2em }
+.mcredit { padding:6px 12px 12px }
+#explore .mbox { margin-top:12px }
+#explore label { display:flex; flex-direction:column; gap:6px; margin-top:10px; font-weight:600 }
+#explore select { font:500 16px var(--text); color:var(--ink); background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:10px; min-height:46px }
+.big { font:700 76px/1 var(--display); font-variant-numeric:tabular-nums; letter-spacing:.005em }
+.unit { font:600 20px/1.2 var(--display) }
+.hit .big { color:var(--accent) }
+.mm { width:100%; height:auto; display:block }
+.mm-body { fill:var(--mm-body) } .mm-u { fill:var(--unused) } .mm-p { fill:var(--prim) } .mm-s { fill:var(--sec) }
+.mm text { fill:var(--muted); font:600 13px var(--text); text-anchor:middle }
+.legend { display:flex; flex-wrap:wrap; gap:4px 14px; margin-top:8px; font-size:15px }
+.legend span::before { content:""; display:inline-block; width:11px; height:11px; border-radius:50%; margin-right:6px; background:var(--prim) }
+.legend span.help::before { background:var(--sec) }
+.legend span.note { flex-basis:100%; color:var(--muted) }
+.legend span.note::before { display:none }
+textarea { width:100%; font:13px/1.4 ui-monospace,monospace; color:var(--ink); background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:10px; margin-top:8px }
+.filepick { display:flex; flex-direction:column; gap:6px; font-weight:600; margin:8px 0 }
+.licence { white-space:pre-wrap; font-size:12px; max-height:40vh; overflow:auto }
+ol.cues { margin:10px 0 0; padding-left:20px; display:grid; gap:6px }
+.actions { position:sticky; bottom:0; background:var(--bg); padding:10px 0 calc(8px + env(safe-area-inset-bottom,0px)); margin-top:10px; display:grid; grid-template-columns:auto minmax(0,1fr); gap:8px }
+.waitbox { text-align:center; padding:36px 14px }
+.waitbox .big { font-size:104px }
+.small { font-size:14px }
+</style>
+<main>
+  <div id="day" class="stack">
+    <h1>Muscle Lamp</h1>
+    <div class="datebar">
+      <button id="prev" type="button" aria-label="Previous day">&lsaquo;</button>
+      <input id="date" type="date" aria-label="Day to show">
+      <button id="next" type="button" aria-label="Next day">&rsaquo;</button>
+    </div>
+    <p id="dayLabel" class="muted" aria-live="polite"></p>
+    <div id="sessions" class="stack"></div>
+    <details id="explore" class="card">
+      <summary>Muscle explorer</summary>
+      <p>Pick an exercise to light up its muscles, or tap any muscle to name it. The 3D model is 10.9 MB and loads when you open this or start a session.</p>
+      <label>Exercise <select id="exPick"></select></label>
+      <div id="exploreBox" class="mbox"></div>
+    </details>
+    <section id="settings" class="card" hidden></section>
+    <details class="card">
+      <summary>Your plan</summary>
+      <p id="planState"></p>
+      <label class="filepick">Load a plan file <input id="planFile" type="file" accept=".json,application/json"></label>
+      <p><button id="planShow" type="button">Show this plan as text</button> <button id="planSample" type="button" hidden>Back to the sample plan</button></p>
+      <textarea id="planText" rows="8" aria-label="Plan as text. Edit it, then load it." spellcheck="false" placeholder="Or paste a plan here"></textarea>
+      <p><button id="planLoadText" type="button">Load this text</button></p>
+      <p id="planError" role="alert"></p>
+    </details>
+    <details class="card">
+      <summary>History</summary>
+      <p id="historyEmpty" class="muted">No sessions yet.</p>
+      <ul id="historyList" class="moves"></ul>
+      <p><button id="historyExport" type="button">Show as text</button> <button id="historyClear" type="button">Clear history</button></p>
+      <textarea id="historyText" rows="6" aria-label="History as text" readonly hidden></textarea>
+    </details>
+    <details class="card">
+      <summary>Stay safe</summary>
+      <p id="painRule"></p>
+      <p>Bands can slip and spring up at your face. Wear grippy shoes and eye protection, check the band first, and never stretch it past three times its resting length.</p>
+      <p>These are computer models. Their form has not been checked by a coach or physiotherapist. Stop for sharp pain, chest pain or feeling faint.</p>
+    </details>
+    <p class="muted small">Your plan, history and settings stay on this phone. Nothing is sent anywhere.</p>
+  </div>
+
+  <div id="run" hidden>
+    <div class="topline">
+      <button id="quit" type="button">End session</button>
+      <span id="count" class="muted small"></span>
+      <button id="skipMove" type="button">Skip exercise</button>
+    </div>
+    <div id="progress" class="progress" aria-hidden="true"></div>
+    <h2 id="title"></h2>
+    <p id="sub" class="muted"></p>
+    <div id="stageBox" class="stage">
+      <canvas id="view" role="img" aria-label="3D figure showing the exercise. Drag to turn it."></canvas>
+      <video id="clip" class="clip" muted loop playsinline preload="metadata" hidden aria-label="Rendered muscle model doing the exercise. Red muscles do the main work, amber ones help."></video>
+      <p id="noThree" class="card" hidden>The 3D figure did not load. Check your connection and reload. Sets, timers and cues still work.</p>
+      <div class="views" role="group" aria-label="Camera">
+        <button type="button" data-view="side">Side</button><button type="button" data-view="angle">Angle</button><button type="button" data-view="front">Front</button><button type="button" data-view="back">Back</button><button type="button" data-view="top">Above</button>
+        <button type="button" id="freeze" aria-pressed="false">Pause</button>
+      </div>
+    </div>
+    <div id="nowRow" class="now-row">
+      <div id="target"><div id="big" class="big"></div><div id="unit" class="unit"></div></div>
+    </div>
+    <div id="swap" class="seg" hidden></div>
+    <div id="legend" class="legend"></div>
+    <div id="muscleBox" class="mbox"></div>
+    <ol id="cues" class="cues"></ol>
+    <p id="note" class="muted"></p>
+    <p id="say" class="muted" aria-live="assertive"></p>
+    <div class="actions">
+      <button id="back" type="button">Back</button>
+      <button id="main" type="button" class="go"></button>
+      <button id="extra" type="button" hidden style="grid-column:1 / -1"></button>
+    </div>
+  </div>
+</main>
+<script type="importmap">{ "imports": { "three": "./vendor/three/build/three.module.js" } }</script>
+<script type="module" src="boot.js"></script>

@@ -1,0 +1,4 @@
+ios/build/
+__pycache__/
+.DS_Store
+xcuserdata/

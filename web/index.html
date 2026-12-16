@@ -53,6 +53,8 @@ details p { margin-top:8px; color:var(--muted) }
 #view { display:block; width:100%; height:min(36vh, 340px); min-height:210px; touch-action:pan-y; cursor:grab }
 .clip { display:block; width:100%; height:min(46vh, 430px); min-height:260px; object-fit:contain; background:var(--panel) }
 .views { display:flex; gap:4px; padding:6px; border-top:1px solid var(--line) }
+.tools { grid-column:1 / -1; display:flex; gap:8px }
+.tools button { flex:1; min-height:40px; padding:6px; font-size:14px }
 .views button { flex:1; min-height:36px; padding:4px 2px; font-size:13px; border-radius:7px }
 .now-row { display:grid; grid-template-columns:minmax(0,1fr); gap:10px; align-items:center; margin-top:10px }
 a { color:var(--accent) }
@@ -156,6 +158,7 @@ ol.cues { margin:10px 0 0; padding-left:20px; display:grid; gap:6px }
       <button id="back" type="button">Back</button>
       <button id="main" type="button" class="go"></button>
       <button id="extra" type="button" hidden style="grid-column:1 / -1"></button>
+      <div class="tools"><button id="pause" type="button" hidden>Pause timer</button><button id="mute" type="button">Sound on</button></div>
     </div>
   </div>
 </main>

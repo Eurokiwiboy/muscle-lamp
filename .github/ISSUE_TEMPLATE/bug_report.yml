@@ -1,0 +1,10 @@
+name: Something broke
+description: A fault in the web guide or iPhone app
+labels: [bug]
+body:
+  - type: textarea
+    attributes: { label: What happened, description: What you tapped, what you saw and what you expected. No health details. }
+    validations: { required: true }
+  - type: input
+    attributes: { label: Phone and browser or app, placeholder: "iPhone 15, iOS 18, Safari" }
+    validations: { required: true }

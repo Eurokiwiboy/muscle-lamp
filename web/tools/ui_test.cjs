@@ -12,6 +12,7 @@ const INIT = `
   window.setInterval = (fn, ms) => { window.__ticks.push(fn); return realInterval(fn, ms); };
   try { if (!sessionStorage.getItem('kept')) { localStorage.clear(); sessionStorage.setItem('kept', '1'); } } catch (e) {}
   // Chrome blocks vibration without a real tap, so count the calls instead
+  window.__haptic = []; window.webkit = { messageHandlers: { haptic: { postMessage: (k) => window.__haptic.push(k) } } };
   window.__buzz = 0; navigator.vibrate = () => { window.__buzz += 1; return true; };
 `;
 
@@ -73,7 +74,10 @@ function walk(date, number, opts) {
     if (w.sets > 1 && !$('sub').textContent.startsWith(`Set ${w.n} of ${w.sets}`)) bad.push(`${where}: shows "${$('sub').textContent}", expected set ${w.n} of ${w.sets}`);
     if (w.s.type === 'hold') {
       if (w.s.mode === 'range' && w.s.perSide && !$('sub').textContent.includes(w.side ? 'Right side' : 'Left side')) bad.push(`${where}: wrong side`);
-      $('main').click(); pass(3.2);
+      if (w.side) {   // the second side starts by itself
+        if ($('say').textContent !== 'Switch sides.' || $('main').textContent !== 'Stop') bad.push(`${where}: did not switch sides by itself`);
+        pass(5.2);
+      } else { $('main').click(); pass(3.2); }
       const target = w.s.mode === 'target' ? 10 : w.s.mode === 'range' ? w.s.hi : 25;
       pass(target);
       if (Number($('big').textContent) < target) bad.push(`${where}: hold timer shows ${$('big').textContent}, expected ${target}`);
@@ -164,6 +168,27 @@ function walk(date, number, opts) {
   }
   const buzzes = await browser.evaluate('window.__buzz');
   // swaps, the timed wait, history and loading a plan
+  const timers = await browser.evaluate(`(() => {
+    const bad = [], $ = (id) => document.getElementById(id), tap = (id) => $(id).click();
+    const pass = (s) => { window.__skew += s * 1000; window.__ticks.forEach((f) => f()); };
+    $('date').value = Object.keys(PLAN.days).find((k) => PLAN.days[k].some((s) => s.strength)); $('date').dispatchEvent(new Event('change'));
+    document.querySelector('button.go').click();
+    for (let i = 0; i < 9 && $('title').textContent !== 'Rest'; i++) tap('main');
+    const before = $('big').textContent;
+    tap('pause'); pass(40);
+    if ($('big').textContent !== before || $('pause').textContent !== 'Resume timer') bad.push('pause did not hold the rest: ' + before + ' to ' + $('big').textContent);
+    tap('extra');
+    if ($('big').textContent === before) bad.push('adding time while paused did not show');
+    tap('pause');
+    window.__haptic.length = 0;
+    for (let i = 0; i < 200 && $('main').textContent !== 'Start next set'; i++) pass(1);
+    if (window.__haptic.join() !== 'tick,tick,tick,done') bad.push('end of rest signals: ' + window.__haptic.join());
+    tap('mute');
+    if ($('mute').textContent !== 'Sound off' || JSON.parse(localStorage.getItem('guide-settings')).sound !== 0) bad.push('mute was not kept');
+    tap('mute'); tap('quit'); tap('quit');
+    return bad;
+  })()`);
+  problems.push(...timers);
   const features = await browser.evaluate(`(() => {
     const bad = [], $ = (id) => document.getElementById(id), tap = (id) => $(id).click();
     const pick = (title) => {
@@ -209,7 +234,7 @@ function walk(date, number, opts) {
   await browser.sleep(2500);
   const own = await browser.evaluate("({ state: document.getElementById('planState').textContent, title: document.querySelector('#sessions h3').textContent, injected: Boolean(document.querySelector('#sessions h3 b')) })");
   if (!own.state.includes('your own plan') || own.title !== 'My <b>day</b>' || own.injected) problems.push('own plan did not load safely: ' + JSON.stringify(own));
-  console.log('features checked: swaps, history, timed wait, own plan');
+  console.log('features checked: swaps, history, timed wait, own plan, pause, count-in, mute, side switch');
 
   console.log(`end-of-rest and hold signals fired: ${buzzes}`);
   if (buzzes < rests) problems.push('fewer signals than rests');

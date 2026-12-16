@@ -70,7 +70,20 @@ enum GuideWebConfig {
         configuration.mediaTypesRequiringUserActionForPlayback = []
         // Persistent store, so the guide's localStorage settings survive a relaunch.
         configuration.websiteDataStore = .default()
+        configuration.userContentController.add(GuideHaptics(), name: "haptic")
         configuration.setURLSchemeHandler(GuideSchemeHandler(root: root), forURLScheme: scheme)
         return configuration
+    }
+}
+
+/// The page asks for a buzz at the last seconds of a countdown and at its end.
+final class GuideHaptics: NSObject, WKScriptMessageHandler {
+    func userContentController(_ userContentController: WKUserContentController,
+                               didReceive message: WKScriptMessage) {
+        if message.body as? String == "done" {
+            UINotificationFeedbackGenerator().notificationOccurred(.success)
+        } else {
+            UIImpactFeedbackGenerator(style: .medium).impactOccurred()
+        }
     }
 }

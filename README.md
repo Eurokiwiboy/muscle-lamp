@@ -1,5 +1,7 @@
 # Muscle Lamp
 
+[![Tests](https://github.com/Eurokiwiboy/muscle-lamp/actions/workflows/ci.yml/badge.svg)](https://github.com/Eurokiwiboy/muscle-lamp/actions/workflows/ci.yml) [![Licence: MPL-2.0](https://img.shields.io/badge/code-MPL--2.0-blue)](LICENSE)
+
 A phone-sized training guide. Pick a day, tap through your sets, holds and rests, and watch a looping 3D clip of each exercise with the muscles that do the work in red and the helpers in amber. No account, no ads, no tracking, and nothing is sent anywhere.
 
 **[Try it in your browser](https://eurokiwiboy.github.io/muscle-lamp/)**
@@ -17,6 +19,20 @@ python3 -m http.server 4392 --directory web
 ```
 
 Then open <http://localhost:4392/>. The iPhone app is in [ios/](ios/README.md).
+
+## What you need
+
+- **In a browser:** a recent Safari or Chrome, and a connection.
+- **On an iPhone:** iOS 17 or later, a Mac with Xcode and a free Apple ID. It works without a connection, and a free install lasts 7 days. See [ios/README.md](ios/README.md).
+
+## Your data and removing it
+
+Your plan, history and settings are stored on your device and nowhere else. To remove them, delete the iPhone app, or clear this site's data in your browser.
+
+## Troubleshooting
+
+- **No sound:** sounds start after your first tap. Check the volume and the ring/silent switch.
+- **Old version after an update:** reload the page.
 
 ## Use your own plan
 

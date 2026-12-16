@@ -6,13 +6,13 @@
   const button = (label, click, cls) => { const b = make('button', label, cls); b.type = 'button'; b.onclick = click; return b; };
   const HOLLOW = ['hollowtuck', 'hollowlong', 'hollow'];
   const LEVELS = ['1 Tuck', '2 Long legs', '3 Full'];
-  const GET_READY = 3;
+  const GET_READY = 3, SWITCH_SIDES = 5;
   const CHAINS = [['incline', 'pushup'], ['squat', 'splitsquat'], HOLLOW];   // easier first
 
   // settings are remembered on this phone only; the page works the same if storage is blocked
-  const settings = { floorReps: 10, hollowLevel: 1, hollowSecs: 10 };
+  const settings = { floorReps: 10, hollowLevel: 1, hollowSecs: 10, sound: 1 };
   // only whole numbers in range are taken from storage, so a damaged value cannot stop the page
-  const LIMITS = { floorReps: [1, 40], hollowLevel: [1, 3], hollowSecs: [5, 60] };
+  const LIMITS = { floorReps: [1, 40], hollowLevel: [1, 3], hollowSecs: [5, 60], sound: [0, 1] };
   try {
     const saved = JSON.parse(localStorage.getItem('guide-settings') || '{}');
     for (const [key, [min, max]] of Object.entries(LIMITS)) if (Number.isInteger(saved[key]) && saved[key] >= min && saved[key] <= max) settings[key] = saved[key];
@@ -181,18 +181,40 @@
     rdl: 'clips/rdl', bridge: 'clips/bridge',
   };
 
-  function beep() {
+  // a locked phone or a call leaves the sound suspended, so wake it before use and on any touch
+  const wake = () => { try { if (sound && sound.state !== 'running') sound.resume(); } catch (e) { /* silent is fine */ } };
+  function tone(frequency, seconds) {
+    if (!settings.sound) return;
+    wake();
     try {
       const o = sound.createOscillator(), g = sound.createGain();
-      o.frequency.value = 880; g.gain.value = 0.25; o.connect(g); g.connect(sound.destination);
-      o.start(); o.stop(sound.currentTime + 0.35);
+      o.frequency.value = frequency; g.gain.value = 0.25; o.connect(g); g.connect(sound.destination);
+      o.start(); o.stop(sound.currentTime + seconds);
     } catch (e) { /* silent is fine */ }
+  }
+  // the iPhone app turns these into a buzz; a browser has no such handler
+  const buzz = (kind) => { try { window.webkit.messageHandlers.haptic.postMessage(kind); } catch (e) { /* not in the app */ } };
+  function beep() {
+    tone(880, 0.35); buzz('done');
     if (navigator.vibrate) navigator.vibrate(250);
+  }
+  // 3, 2, 1 before a countdown ends, once per number
+  function countIn(left) {
+    if (left < 1 || left > 3 || timer.count === left) return;
+    timer.count = left; tone(600, 0.1); buzz('tick');
+  }
+  document.addEventListener('pointerdown', wake);
+  function renderTools() {
+    const running = Boolean(timer) && at < screens.length && (timer.phase === 'run' || timer.phase === 'ready');
+    $('pause').hidden = !running;
+    $('pause').textContent = running && timer.paused ? 'Resume timer' : 'Pause timer';
+    $('mute').textContent = settings.sound ? 'Sound on' : 'Sound off';
+    $('mute').setAttribute('aria-pressed', String(!settings.sound));
   }
   async function keepAwake() {
     try { lock = await navigator.wakeLock.request('screen'); } catch (e) { lock = null; }
   }
-  document.addEventListener('visibilitychange', () => { if (!document.hidden && !$('run').hidden) keepAwake(); });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && !$('run').hidden) { keepAwake(); wake(); } });
 
   function start(session) {
     steps = session.steps.map((s) => Object.assign({}, s));   // copies, so a swap lasts for this session only
@@ -334,10 +356,17 @@
     $('count').textContent = '';
     $('main').textContent = 'Back to the day';
     at = screens.length;
+    renderTools();
   }
   function advance() {
     if (at >= screens.length - 1) { finish(); return; }
     at += 1; show();
+    // the second side starts by itself, after time to turn over
+    if (screens[at].which === 'Right side' && screens[at - 1].which === 'Left side') {
+      timer = { phase: 'ready', from: Date.now() + SWITCH_SIDES * 1000, rang: 0, say: 'Switch sides.' };
+      $('main').textContent = 'Stop';
+      beep(); tickTimer();
+    }
   }
 
   $('main').onclick = () => {
@@ -352,7 +381,7 @@
         timer = { phase: 'ready', from: Date.now() + GET_READY * 1000, rang: 0 };
         $('main').textContent = 'Stop';
       } else if (timer.phase === 'ready') { show(); } else if (timer.phase === 'run') {
-        timer.phase = 'stopped'; timer.held = Math.floor((Date.now() - timer.from) / 1000);
+        timer.phase = 'stopped'; timer.held = Math.floor(((timer.paused || Date.now()) - timer.from) / 1000);
         $('big').textContent = timer.held;
         $('say').textContent = `Held ${timer.held} seconds.`;
         $('main').textContent = 'Next';
@@ -361,7 +390,7 @@
     } else advance();
   };
   $('extra').onclick = () => {
-    if (screens[at].kind === 'rest') { timer.until = Math.max(timer.until, Date.now()) + 30000; $('main').textContent = 'Skip rest'; $('say').textContent = ''; $('target').classList.remove('hit'); } else show();
+    if (screens[at].kind === 'rest') { timer.until = Math.max(timer.until, timer.paused || Date.now()) + 30000; timer.count = 0; $('main').textContent = 'Skip rest'; $('say').textContent = ''; $('target').classList.remove('hit'); tickTimer(); } else show();
   };
   $('back').onclick = () => {
     if (at >= screens.length) { at = screens.length - 1; show(); return; }
@@ -379,6 +408,16 @@
     if (at >= screens.length || Date.now() - quitArmed < 4000) { leave(); return; }
     quitArmed = Date.now(); $('quit').textContent = 'Tap again to end';
   };
+  $('pause').onclick = () => {
+    if (timer.paused) {
+      const gap = Date.now() - timer.paused;
+      if (timer.until) timer.until += gap;
+      if (timer.from) timer.from += gap;
+      delete timer.paused;
+    } else timer.paused = Date.now();
+    renderTools(); tickTimer();
+  };
+  $('mute').onclick = () => { settings.sound = settings.sound ? 0 : 1; save(); renderTools(); };
   document.querySelectorAll('[data-view]').forEach((b) => { b.onclick = () => { if (figure) figure.setView(b.dataset.view); }; });
   $('freeze').onclick = () => {
     frozen = !frozen; $('freeze').textContent = frozen ? 'Play' : 'Pause';
@@ -387,13 +426,15 @@
 
   // timers read the real clock, so a locked or sleeping phone does not slow them
   function tickTimer() {
+    renderTools();
     if (!timer || at >= screens.length) return;
-    const screen = screens[at], now = Date.now();
+    const screen = screens[at], now = timer.paused || Date.now();   // a paused timer sees no time pass
     if (screen.kind === 'rest' || screen.kind === 'wait') {
       if (timer.phase !== 'run') return;
       const left = Math.max(0, Math.ceil((timer.until - now) / 1000));
       $('big').textContent = clockText(left);
       $('unit').textContent = screen.kind === 'rest' ? 'rest' : '';
+      countIn(left);
       if (left === 0 && !$('target').classList.contains('hit')) {
         beep(); $('target').classList.add('hit');
         $('say').textContent = screen.kind === 'rest' ? 'Rest over.' : 'Time is up.';
@@ -403,7 +444,7 @@
     }
     if (timer.phase === 'ready') {
       const left = Math.ceil((timer.from - now) / 1000);
-      if (left > 0) { $('big').textContent = left; $('say').textContent = 'Get into position.'; return; }
+      if (left > 0) { $('big').textContent = left; $('say').textContent = timer.say || 'Get into position.'; countIn(left); return; }
       timer.phase = 'run'; $('say').textContent = 'Hold.'; beep();
     }
     if (timer.phase !== 'run') return;

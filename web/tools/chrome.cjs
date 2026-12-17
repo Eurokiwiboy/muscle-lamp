@@ -11,6 +11,7 @@ async function open({ width = 390, height = 844, dark = false, init = '', url = 
   const work = fs.mkdtempSync(path.join(os.tmpdir(), 'guide-test-'));
   const proc = spawn(CHROME, ['--headless=new', '--remote-debugging-port=0', '--user-data-dir=' + path.join(work, 'profile'),
     '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--allow-file-access-from-files', '--no-first-run', 'about:blank'], { stdio: ['ignore', 'ignore', 'pipe'] });
+  process.on('exit', () => proc.kill());   // a failed test must not leave a browser running
   const browserUrl = await new Promise((resolve, reject) => {
     let log = '';
     const timer = setTimeout(() => reject(new Error('Chrome did not start: ' + log)), 20000);

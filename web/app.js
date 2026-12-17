@@ -1,18 +1,18 @@
 // The session guide: pick a day, then tap through its sets, holds and rests. Plan and history stay on this phone.
 (function () {
-  const { PLAN, FORM, MUSCLES, FIGURE } = window;
+  const { PLAN, FORM, MUSCLES, FIGURE, KEEP } = window;
   const $ = (id) => document.getElementById(id);
   const make = (tag, text, cls) => { const e = document.createElement(tag); if (text !== undefined) e.textContent = text; if (cls) e.className = cls; return e; };
   const button = (label, click, cls) => { const b = make('button', label, cls); b.type = 'button'; b.onclick = click; return b; };
   const HOLLOW = ['hollowtuck', 'hollowlong', 'hollow'];
   const LEVELS = ['1 Tuck', '2 Long legs', '3 Full'];
-  const GET_READY = 3, SWITCH_SIDES = 5;
+  const GET_READY = 3, SWITCH_SIDES = 5, NEXT_AFTER = 4;
   const CHAINS = [['incline', 'pushup'], ['squat', 'splitsquat'], HOLLOW];   // easier first
 
   // settings are remembered on this phone only; the page works the same if storage is blocked
-  const settings = { floorReps: 10, hollowLevel: 1, hollowSecs: 10, sound: 1 };
+  const settings = { floorReps: 10, hollowLevel: 1, hollowSecs: 10, sound: 1, voice: 0 };
   // only whole numbers in range are taken from storage, so a damaged value cannot stop the page
-  const LIMITS = { floorReps: [1, 40], hollowLevel: [1, 3], hollowSecs: [5, 60], sound: [0, 1] };
+  const LIMITS = { floorReps: [1, 40], hollowLevel: [1, 3], hollowSecs: [5, 60], sound: [0, 1], voice: [0, 1] };
   try {
     const saved = JSON.parse(localStorage.getItem('guide-settings') || '{}');
     for (const [key, [min, max]] of Object.entries(LIMITS)) if (Number.isInteger(saved[key]) && saved[key] >= min && saved[key] <= max) settings[key] = saved[key];
@@ -41,17 +41,47 @@
   // one entry per screen: work, rest or wait
   function screensFor(steps) {
     const list = [];
-    steps.forEach((step, index) => {
+    steps.filter((s) => !s.skip).forEach((step, index, live) => {
       if (step.type === 'wait') { list.push({ kind: 'wait', step, index }); return; }
       for (let set = 1; set <= step.sets; set++) {
         const sides = step.mode === 'range' && step.perSide ? ['Left side', 'Right side'] : [''];
         for (const which of sides) list.push({ kind: 'work', step, index, set, which });
-        const nextIsWait = set === step.sets && steps[index + 1] && steps[index + 1].type === 'wait';
-        const last = set === step.sets && index === steps.length - 1;
+        const nextIsWait = set === step.sets && live[index + 1] && live[index + 1].type === 'wait';
+        const last = set === step.sets && index === live.length - 1;
         if (!last && !nextIsWait && step.rest) list.push({ kind: 'rest', seconds: step.rest, step, index });
       }
     });
     return list;
+  }
+
+  // ---- what today's session becomes: moves that hurt are swapped or left out, and targets follow how they felt
+  const chainOf = (step) => CHAINS.find((c) => c.includes(demoOf(step)));
+  function change(step, next) {
+    const chain = chainOf(step);
+    if (!chain || !chain.includes(next)) return;   // only within a family, whatever storage says
+    const level = HOLLOW.indexOf(next) + 1;
+    step.ex = level ? 'hollow' : next;
+    step.level = level || undefined;
+    if (next === 'splitsquat') step.perSide = true;
+    if (next === 'squat') step.perSide = false;
+    if (next !== 'pushup' && step.reps === 'floor') { step.floor = true; step.reps = '8 to 12'; }
+    if (next === 'pushup' && step.floor) step.reps = 'floor';
+  }
+  function planned(list, saved) {
+    const avoid = KEEP.avoided(), tune = saved ? saved.base.tune : KEEP.tuned();
+    return list.map((original, i) => {
+      const step = Object.assign({}, original);
+      if (step.type === 'wait') return step;
+      if (saved) {
+        const c = saved.choices[i] || {};
+        if (c.ex !== demoOf(step)) change(step, c.ex);
+        step.skip = c.skip === true;
+      } else {
+        for (let n = 0; n < 3 && avoid[demoOf(step)] && avoid[demoOf(step)] !== 'skip'; n++) change(step, avoid[demoOf(step)]);
+        step.skip = avoid[demoOf(step)] === 'skip';
+      }
+      return KEEP.harder(step, tune[demoOf(step)] || 0);
+    });
   }
 
   // ---- day screen
@@ -93,20 +123,32 @@
     if (!session.strength) { card.append(make('p', session.detail)); return card; }
     const { steps } = session;
     const list = make('ul', undefined, 'moves');
-    for (const s of steps) {
+    const mine = planned(steps);
+    for (const s of mine) {
       const li = make('li');
-      li.append(make('span', nameOf(s)), make('span', prescription(s, s.sets)));
+      li.append(make('span', nameOf(s)), make('span', s.skip ? 'left out, it hurt' : prescription(s, s.sets)));
       list.append(li);
     }
     card.append(list);
-    card.append(button('Start session', () => start(session), 'go'));
+    if (mine.some((s) => !s.skip)) card.append(button('Start session', () => start(session), 'go'));
+    if (Object.keys(KEEP.avoided()).length) card.append(button('Put back moves that hurt', () => { KEEP.remove('guide-avoid'); renderSessions(); }));
     const words = make('details');
     words.append(make('summary', 'The plan, word for word'), make('p', session.detail));
     card.append(words);
     return card;
   }
   function renderSessions() {
-    $('sessions').replaceChildren(...PLAN.days[date].map(sessionCard));
+    const cards = PLAN.days[date].map(sessionCard);
+    const saved = KEEP.savedSession();
+    const session = saved && (PLAN.days[saved.date] || []).find((s) => s.strength && s.title === saved.title);
+    if (session && saved.at > 0) {
+      const card = make('section', undefined, 'card stack');
+      card.append(make('h3', 'You were part way through'), make('p', `${session.title}, ${saved.done.length} sets done.`, 'muted'),
+        button('Carry on', () => start(session, saved), 'go'),
+        button('Forget it', () => { KEEP.dropSession(); renderSessions(); }));
+      cards.unshift(card);
+    }
+    $('sessions').replaceChildren(...cards);
   }
   function renderDay() {
     $('date').value = date; $('date').min = PLAN.start; $('date').max = PLAN.end;
@@ -167,7 +209,7 @@
   };
 
   // ---- session screens
-  let current = null, started = 0, ended = 0, done = new Set();
+  let current = null, started = 0, ended = 0, done = new Set(), base = null, day = '';
   let figure = null, screens = [], at = 0, steps = [];
   let timer = null; // { phase: 'idle' | 'ready' | 'run' | 'stopped', from, until, held, rang }
   let clock = 0, lastFrame = null, frozen = false, sound = null, lock = null, quitArmed = 0;
@@ -204,10 +246,25 @@
     timer.count = left; tone(600, 0.1); buzz('tick');
   }
   document.addEventListener('pointerdown', wake);
+  // the iPhone app speaks and listens; a browser speaks only
+  const app = (name) => (window.webkit && window.webkit.messageHandlers ? window.webkit.messageHandlers[name] : undefined);
+  function speak(text) {
+    if (!settings.sound) return;
+    try {
+      if (app('say')) app('say').postMessage(text);
+      else if (window.speechSynthesis) { speechSynthesis.cancel(); speechSynthesis.speak(new SpeechSynthesisUtterance(text)); }
+    } catch (e) { /* silent is fine */ }
+  }
+  const listen = (on) => { if (app('voice')) app('voice').postMessage({ on }); };
+  const running = () => Boolean(timer) && at < screens.length && (timer.phase === 'run' || timer.phase === 'ready');
+  const paused = () => (running() ? Boolean(timer.paused) : frozen);
   function renderTools() {
-    const running = Boolean(timer) && at < screens.length && (timer.phase === 'run' || timer.phase === 'ready');
-    $('pause').hidden = !running;
-    $('pause').textContent = running && timer.paused ? 'Resume timer' : 'Pause timer';
+    // one button pauses whatever is moving: the timer and the clip together
+    $('pause').hidden = at >= screens.length || (screens[at] && screens[at].kind === 'wait' && !running());
+    $('pause').textContent = paused() ? (running() ? 'Resume' : 'Play') : 'Pause';
+    $('voice').hidden = !app('voice');
+    $('voice').textContent = settings.voice ? 'Voice on' : 'Voice off';
+    $('voice').setAttribute('aria-pressed', String(Boolean(settings.voice)));
     $('mute').textContent = settings.sound ? 'Sound on' : 'Sound off';
     $('mute').setAttribute('aria-pressed', String(!settings.sound));
   }
@@ -216,11 +273,17 @@
   }
   document.addEventListener('visibilitychange', () => { if (!document.hidden && !$('run').hidden) { keepAwake(); wake(); } });
 
-  function start(session) {
-    steps = session.steps.map((s) => Object.assign({}, s));   // copies, so a swap lasts for this session only
-    current = session; started = Date.now(); ended = 0; done = new Set();
+  function start(session, saved) {
+    steps = planned(session.steps, saved);   // copies, so a swap lasts for this session only
+    current = session; ended = 0;
     screens = screensFor(steps);
-    at = 0;
+    day = saved ? saved.date : date;
+    base = saved ? saved.base : { tune: KEEP.tuned(), floorReps: settings.floorReps, hollowSecs: settings.hollowSecs };
+    started = saved ? saved.started : Date.now();
+    done = new Set(saved ? saved.done.filter((i) => Number.isInteger(i) && i >= 0 && i < screens.length) : []);
+    at = saved ? Math.min(Math.max(saved.at, 0), screens.length - 1) : 0;
+    // beeps join music that is already playing instead of stopping it
+    if (navigator.audioSession) navigator.audioSession.type = 'ambient';
     try { sound = sound || new (window.AudioContext || window.webkitAudioContext)(); sound.resume(); } catch (e) { sound = null; }
     $('day').hidden = true; $('run').hidden = false;
     if (!figure && window.THREE) {
@@ -228,10 +291,13 @@
     }
     $('view').hidden = !figure; $('noThree').hidden = Boolean(figure);
     keepAwake();
+    if (settings.voice) listen(true);
     show();
   }
   function leave() {
     if (at < screens.length) record(false);
+    KEEP.dropSession();
+    listen(false);
     $('run').hidden = true; $('day').hidden = false; timer = null; $('clip').pause();
     if (lock) lock.release().catch(() => {});
     renderDay(); window.scrollTo(0, 0);
@@ -243,12 +309,11 @@
     const id = demoOf(step);
     const demo = FORM.DEMOS.find((d) => d.id === id);
     clock = still ? 1.9 : 0; frozen = still;
-    $('freeze').textContent = frozen ? 'Play' : 'Pause';
     if (figure) figure.setDemo(id);
     // a rendered muscle clip replaces the figure where one exists (tools/build_squat.py); the camera buttons do not apply to it
     const clip = CLIPS[id], v = $('clip');
     v.hidden = !clip; $('view').hidden = Boolean(clip) || !figure; $('noThree').hidden = Boolean(clip) || Boolean(figure);
-    document.querySelectorAll('[data-view]').forEach((b) => { b.hidden = Boolean(clip); });
+    $('views').hidden = Boolean(clip) || !figure;
     if (clip) {
       const theme = getComputedStyle(document.documentElement).colorScheme.includes('dark') ? 'dark' : 'light';
       if (!v.src.endsWith(`${clip}-${theme}.mp4`)) { v.poster = `${clip}-${theme}-poster.jpg`; v.src = `${clip}-${theme}.mp4`; }
@@ -269,21 +334,51 @@
   }
   function renderSwap(screen) {
     const s = screen.step, box = $('swap');
+    if (screen.kind === 'rest' && screens[at + 1].step !== s) { renderRating(s); return; }
+    const chain = screen.kind === 'work' && chainOf(s);
     const id = screen.kind === 'work' ? demoOf(s) : null;
-    const chain = CHAINS.find((c) => c.includes(id));
     const options = chain ? [['Easier', chain[chain.indexOf(id) - 1]], ['Harder', chain[chain.indexOf(id) + 1]]].filter((o) => o[1]) : [];
-    box.hidden = !options.length;
-    box.replaceChildren(...options.map(([word, next]) => button(`${word}: ${FORM.DEMOS.find((d) => d.id === next).name}`, () => swap(s, next))));
+    box.hidden = screen.kind !== 'work';
+    box.replaceChildren(...options.map(([word, next]) => button(`${word}: ${FORM.DEMOS.find((d) => d.id === next).name}`, () => { change(s, next); show(); })),
+      ...(screen.kind === 'work' ? [button('That hurts', () => hurt(s))] : []));
   }
-  function swap(step, next) {
-    const level = HOLLOW.indexOf(next) + 1;
-    step.ex = level ? 'hollow' : next;
-    step.level = level || undefined;
-    if (next === 'splitsquat') step.perSide = true;
-    if (next === 'squat') step.perSide = false;
-    if (next !== 'pushup' && step.reps === 'floor') { step.floor = true; step.reps = '8 to 12'; }
-    if (next === 'pushup' && step.floor) step.reps = 'floor';
-    show();
+  // swap to an easier move, or leave this one out, today and from now on
+  function hurt(step) {
+    const id = demoOf(step), chain = chainOf(step), easier = chain && chain[chain.indexOf(id) - 1];
+    const avoid = KEEP.avoided();
+    avoid[id] = easier || 'skip';
+    KEEP.write('guide-avoid', avoid);
+    if (easier) { change(step, easier); show(); } else skipExercise();
+    $('say').textContent = easier ? 'Switched to an easier move. Stop if it still hurts.' : 'Left out, today and from now on.';
+  }
+  // one tap after an exercise sets its next target
+  function renderRating(step) {
+    const box = $('swap');
+    box.hidden = step.type === 'wait' || step.reps === 'max' || step.mode === 'max';
+    if (box.hidden) return;
+    const rate = (by, chosen) => {
+      const clamp = (key, v) => Math.min(LIMITS[key][1], Math.max(LIMITS[key][0], v));
+      if (step.reps === 'floor') settings.floorReps = clamp('floorReps', base.floorReps + by);
+      else if (step.mode === 'target') settings.hollowSecs = clamp('hollowSecs', base.hollowSecs + 5 * by);
+      else {
+        const tune = KEEP.tuned(), id = demoOf(step), v = Math.max(-5, Math.min(5, (base.tune[id] || 0) + by));
+        if (v) tune[id] = v; else delete tune[id];
+        KEEP.write('guide-tune', tune);
+      }
+      save();
+      box.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b === chosen)));
+    };
+    box.replaceChildren(make('span', 'How was that?'), ...[['Easy', 1], ['Right', 0], ['Hard', -1]].map(([word, by]) => { const b = button(word, () => rate(by, b)); return b; }));
+  }
+  function skipExercise() {
+    const index = screens[at].index;
+    let i = at;
+    while (i < screens.length && (screens[i].index === index || screens[i].kind === 'rest')) i += 1;
+    if (i >= screens.length) finish(); else { at = i; show(); }
+  }
+  function remember() {
+    KEEP.saveSession({ date: day, title: current.title, started, at, done: [...done], base,
+      choices: steps.map((s) => (s.type === 'wait' ? null : { ex: demoOf(s), skip: s.skip === true })) });
   }
   function show() {
     const screen = screens[at];
@@ -292,7 +387,8 @@
     $('back').disabled = at === 0;
     const work = screens.filter((x) => x.kind !== 'rest');
     $('progress').replaceChildren(...work.map((x) => { const i = screens.indexOf(x); return make('i', undefined, i === at ? 'now' : done.has(i) || (x.kind === 'wait' && i < at) ? 'done' : ''); }));
-    $('count').textContent = `Exercise ${screen.index + 1} of ${steps.length}`;
+    $('count').textContent = `Exercise ${screen.index + 1} of ${steps.filter((s) => !s.skip).length}`;
+    remember();
     const wait = screen.kind === 'wait';
     $('nowRow').hidden = false; // finishing a session hides it
     for (const id of ['stageBox', 'legend', 'cues', 'muscleBox']) $(id).hidden = wait;
@@ -314,6 +410,7 @@
       demoFor(next.step);
       timer = { phase: 'run', until: Date.now() + screen.seconds * 1000 };
       $('main').textContent = 'Skip rest';
+      speak(`Rest. Then ${nameOf(next.step)}.`);
       $('extra').hidden = false; $('extra').textContent = 'Add 30 s';
     } else {
       const s = screen.step;
@@ -332,6 +429,8 @@
         $('unit').textContent = s.reps === 'max' ? 'clean reps' : 'reps' + (s.perSide ? ' each side' : '');
         $('main').textContent = 'Set done';
       }
+      const amount = s.type === 'hold' ? $('unit').textContent : `${$('big').textContent.replace('–', ' to ')} ${$('unit').textContent}`;
+      speak(`${nameOf(s)}${screen.which ? ', ' + screen.which : ''}. ${amount.replace('Max clean', 'As many clean')}.`);
     }
     tickTimer();
     window.scrollTo(0, 0);
@@ -345,12 +444,15 @@
   }
   function finish() {
     record(true);
+    KEEP.dropSession();
     timer = null;
-    $('swap').hidden = true;
+    const last = screens[screens.length - 1];
+    if (done.has(screens.length - 1)) renderRating(last.step); else $('swap').hidden = true;
     $('title').textContent = 'Session done';
     $('sub').textContent = 'If your watch is recording, stop and save it now.';
     for (const id of ['stageBox', 'legend', 'cues', 'nowRow', 'muscleBox']) $(id).hidden = true;
     $('skipMove').hidden = true; $('extra').hidden = true;
+    listen(false); speak('Session done.');
     $('note').textContent = 'Saved to History on this phone. Pain that is sharp, numb or worse tomorrow means stop that movement.';
     $('progress').replaceChildren(...screens.filter((x) => x.kind !== 'rest').map((x) => make('i', undefined, x.kind === 'wait' || done.has(screens.indexOf(x)) ? 'done' : '')));
     $('count').textContent = '';
@@ -358,14 +460,25 @@
     at = screens.length;
     renderTools();
   }
+  function startHold(seconds, say) {
+    timer = { phase: 'ready', from: Date.now() + seconds * 1000, rang: 0, say };
+    $('main').textContent = 'Stop';
+    tickTimer();
+  }
+  function stopHold(held) {
+    timer = { phase: 'stopped', held, next: Date.now() + NEXT_AFTER * 1000 };
+    done.add(at);
+    $('big').textContent = held;
+    $('say').textContent = `Held ${held} seconds.`;
+    $('main').textContent = 'Next';
+    $('extra').hidden = false; $('extra').textContent = 'Redo hold';
+  }
   function advance() {
     if (at >= screens.length - 1) { finish(); return; }
     at += 1; show();
     // the second side starts by itself, after time to turn over
     if (screens[at].which === 'Right side' && screens[at - 1].which === 'Left side') {
-      timer = { phase: 'ready', from: Date.now() + SWITCH_SIDES * 1000, rang: 0, say: 'Switch sides.' };
-      $('main').textContent = 'Stop';
-      beep(); tickTimer();
+      beep(); speak('Switch sides.'); startHold(SWITCH_SIDES, 'Switch sides.');
     }
   }
 
@@ -378,14 +491,9 @@
       if (timer.phase === 'idle') { timer = { phase: 'run', until: Date.now() + timer.total * 1000 }; $('main').textContent = 'Done, continue'; } else advance();
     } else if (screen.kind === 'work' && screen.step.type === 'hold') {
       if (timer.phase === 'idle') {
-        timer = { phase: 'ready', from: Date.now() + GET_READY * 1000, rang: 0 };
-        $('main').textContent = 'Stop';
+        startHold(GET_READY);
       } else if (timer.phase === 'ready') { show(); } else if (timer.phase === 'run') {
-        timer.phase = 'stopped'; timer.held = Math.floor(((timer.paused || Date.now()) - timer.from) / 1000);
-        $('big').textContent = timer.held;
-        $('say').textContent = `Held ${timer.held} seconds.`;
-        $('main').textContent = 'Next';
-        $('extra').hidden = false; $('extra').textContent = 'Redo this hold';
+        stopHold(Math.floor(((timer.paused || Date.now()) - timer.from) / 1000));
       } else advance();
     } else advance();
   };
@@ -398,31 +506,52 @@
     while (i > 0 && screens[i].kind === 'rest') i -= 1;
     at = Math.max(i, 0); show();
   };
-  $('skipMove').onclick = () => {
-    const current = screens[at].index;
-    let i = at;
-    while (i < screens.length && (screens[i].index === current || screens[i].kind === 'rest')) i += 1;
-    if (i >= screens.length) finish(); else { at = i; show(); }
-  };
+  $('skipMove').onclick = skipExercise;
   $('quit').onclick = () => {
     if (at >= screens.length || Date.now() - quitArmed < 4000) { leave(); return; }
     quitArmed = Date.now(); $('quit').textContent = 'Tap again to end';
   };
   $('pause').onclick = () => {
-    if (timer.paused) {
-      const gap = Date.now() - timer.paused;
-      if (timer.until) timer.until += gap;
-      if (timer.from) timer.from += gap;
-      delete timer.paused;
-    } else timer.paused = Date.now();
+    const stop = !paused();
+    if (running()) {
+      if (stop) timer.paused = Date.now();
+      else {
+        const gap = Date.now() - timer.paused;
+        if (timer.until) timer.until += gap;
+        if (timer.from) timer.from += gap;
+        delete timer.paused;
+      }
+    }
+    frozen = stop;
+    if (!$('clip').hidden) { if (frozen) $('clip').pause(); else $('clip').play().catch(() => {}); }
     renderTools(); tickTimer();
+  };
+  $('voice').onclick = () => { settings.voice = settings.voice ? 0 : 1; save(); listen(Boolean(settings.voice)); renderTools(); };
+  // what the iPhone app heard. Nothing said can end a session.
+  let lastWord = 0;
+  window.guideVoiceState = (state) => {
+    if (state === 'listening') return;
+    settings.voice = 0; save(); renderTools();
+    $('say').textContent = state === 'denied' ? 'Voice needs the microphone and speech recognition, in Settings.' : 'Voice is not available on this phone.';
+  };
+  window.guideVoice = (word) => {
+    if (!settings.voice || $('run').hidden || at >= screens.length || Date.now() - lastWord < 800) return;
+    const screen = screens[at], phase = timer && timer.phase;
+    const hold = screen.kind === 'work' && screen.step.type === 'hold';
+    let press = null;
+    if (word === 'pause') press = paused() ? null : 'pause';
+    else if (word === 'resume') press = paused() ? 'pause' : null;
+    else if (paused()) press = word === 'start' ? 'pause' : null;
+    else if (word === 'stop') press = hold && running() ? 'main' : null;
+    else if (word === 'start') press = phase === 'idle' || $('main').textContent === 'Start next set' ? 'main' : null;
+    else if (word === 'done') press = (hold ? phase === 'run' || phase === 'stopped' : screen.kind === 'work') ? 'main' : null;
+    else if (word === 'next') press = hold && phase !== 'stopped' ? null : screen.kind === 'wait' && phase !== 'run' ? null : 'main';
+    if (!press || $(press).hidden) return;
+    lastWord = Date.now();
+    $(press).click();
   };
   $('mute').onclick = () => { settings.sound = settings.sound ? 0 : 1; save(); renderTools(); };
   document.querySelectorAll('[data-view]').forEach((b) => { b.onclick = () => { if (figure) figure.setView(b.dataset.view); }; });
-  $('freeze').onclick = () => {
-    frozen = !frozen; $('freeze').textContent = frozen ? 'Play' : 'Pause';
-    if (!$('clip').hidden) { if (frozen) $('clip').pause(); else $('clip').play().catch(() => {}); }
-  };
 
   // timers read the real clock, so a locked or sleeping phone does not slow them
   function tickTimer() {
@@ -439,14 +568,17 @@
         beep(); $('target').classList.add('hit');
         $('say').textContent = screen.kind === 'rest' ? 'Rest over.' : 'Time is up.';
         $('main').textContent = screen.kind === 'rest' ? 'Start next set' : 'Done, continue';
+        // a rest before a hold runs straight into it, so a plank needs no touch
+        if (screen.kind === 'rest' && screens[at + 1].step.type === 'hold') { advance(); speak('Get ready.'); startHold(SWITCH_SIDES); }
       }
       return;
     }
     if (timer.phase === 'ready') {
       const left = Math.ceil((timer.from - now) / 1000);
       if (left > 0) { $('big').textContent = left; $('say').textContent = timer.say || 'Get into position.'; countIn(left); return; }
-      timer.phase = 'run'; $('say').textContent = 'Hold.'; beep();
+      timer.phase = 'run'; timer.count = 0; $('say').textContent = 'Hold.'; beep();
     }
+    if (timer.phase === 'stopped') { if (Date.now() >= timer.next) $('main').click(); return; }
     if (timer.phase !== 'run') return;
     const held = Math.max(0, Math.floor((now - timer.from) / 1000));
     $('big').textContent = held;
@@ -454,8 +586,10 @@
     const marks = s.mode === 'target' ? [settings.hollowSecs] : s.mode === 'range' ? [s.lo, s.hi] : [];
     if (timer.rang < marks.length && held >= marks[timer.rang]) {
       timer.rang += 1; beep(); $('target').classList.add('hit');
-      $('say').textContent = s.mode === 'range' && timer.rang === 1 ? `${s.lo} seconds. Go to ${s.hi} if it stays clean.` : 'Target reached. Stop.';
+      $('say').textContent = s.mode === 'range' && timer.rang === 1 ? `${s.lo} seconds. Go to ${s.hi} if it stays clean.` : 'Target reached.';
     }
+    const top = s.mode === 'target' ? settings.hollowSecs : s.mode === 'range' ? s.hi : 0;   // a max hold ends when you say or tap
+    if (top) { countIn(top - held); if (held >= top) stopHold(top); }
   }
   setInterval(tickTimer, 200);
 

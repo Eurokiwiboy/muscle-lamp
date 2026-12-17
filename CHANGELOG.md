@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-Added: 3, 2, 1 beeps, pause timer, sound on or off, a switch-sides countdown, a buzz on iPhone, demo GIF and screenshots, iPhone install script, project and community files.
+Added: carry on after closing, That hurts, Easy/Right/Hard targets, backup and restore, expiry warning, music kept playing, holds that finish and continue themselves, voice commands and spoken exercise names in the iPhone app, a one-screen workout layout with a single Pause, 3, 2, 1 beeps, pause timer, sound on or off, a switch-sides countdown, a buzz on iPhone, demo GIF and screenshots, iPhone install script, project and community files.
 
 Fixed: sound could stay silent after locking the phone.
 

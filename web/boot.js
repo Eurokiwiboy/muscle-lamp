@@ -5,7 +5,7 @@ try {
   window.THREE = THREE;
 } catch (e) { console.warn('3D did not load', e); }
 
-for (const src of ['poses.js', 'muscles.js', 'figure.js', 'userplan.js', 'plan-data.js', 'app.js']) {
+for (const src of ['poses.js', 'muscles.js', 'figure.js', 'userplan.js', 'plan-data.js', 'keep.js', 'app.js']) {
   await new Promise((done, fail) => {
     const s = document.createElement('script');
     s.src = src;

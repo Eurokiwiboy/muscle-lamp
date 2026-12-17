@@ -12,7 +12,8 @@ const INIT = `
   window.setInterval = (fn, ms) => { window.__ticks.push(fn); return realInterval(fn, ms); };
   try { if (!sessionStorage.getItem('kept')) { localStorage.clear(); sessionStorage.setItem('kept', '1'); } } catch (e) {}
   // Chrome blocks vibration without a real tap, so count the calls instead
-  window.__haptic = []; window.webkit = { messageHandlers: { haptic: { postMessage: (k) => window.__haptic.push(k) } } };
+  window.__haptic = []; window.__said = []; window.__voice = []; window.GUIDE_EXPIRES = Date.now() + 86400000;
+  window.webkit = { messageHandlers: { haptic: { postMessage: (k) => window.__haptic.push(k) }, say: { postMessage: (t) => window.__said.push(t) }, voice: { postMessage: (m) => window.__voice.push(m.on) } } };
   window.__buzz = 0; navigator.vibrate = () => { window.__buzz += 1; return true; };
 `;
 
@@ -51,8 +52,9 @@ function walk(date, number, opts) {
       pass(1);
       if (!shown('big') || !/^\d/.test($('big').textContent)) bad.push(`${where}: no rest countdown`);
       pass(120);
-      if ($('main').textContent !== 'Start next set') bad.push(`${where}: rest did not end`);
-      $('main').click();
+      const nextHold = want[got.length] && want[got.length].s && want[got.length].s.type === 'hold';
+      if (nextHold) { if ($('title').textContent === 'Rest' || $('main').textContent !== 'Stop') bad.push(`${where}: rest did not run into the hold`); }
+      else { if ($('main').textContent !== 'Start next set') bad.push(`${where}: rest did not end`); $('main').click(); }
       continue;
     }
     const w = want[got.length];
@@ -77,12 +79,12 @@ function walk(date, number, opts) {
       if (w.side) {   // the second side starts by itself
         if ($('say').textContent !== 'Switch sides.' || $('main').textContent !== 'Stop') bad.push(`${where}: did not switch sides by itself`);
         pass(5.2);
-      } else { $('main').click(); pass(3.2); }
+      } else if ($('main').textContent === 'Start hold') { $('main').click(); pass(3.2); } else pass(5.2);
       const target = w.s.mode === 'target' ? 10 : w.s.mode === 'range' ? w.s.hi : 25;
       pass(target);
       if (Number($('big').textContent) < target) bad.push(`${where}: hold timer shows ${$('big').textContent}, expected ${target}`);
       if (w.s.mode !== 'max' && !$('target').classList.contains('hit')) bad.push(`${where}: no signal at the target`);
-      $('main').click();
+      if (w.s.mode === 'max') $('main').click();   // other holds finish themselves
       if (!$('say').textContent.startsWith('Held ')) bad.push(`${where}: did not report the hold`);
       $('main').click();
     } else {
@@ -176,7 +178,7 @@ function walk(date, number, opts) {
     for (let i = 0; i < 9 && $('title').textContent !== 'Rest'; i++) tap('main');
     const before = $('big').textContent;
     tap('pause'); pass(40);
-    if ($('big').textContent !== before || $('pause').textContent !== 'Resume timer') bad.push('pause did not hold the rest: ' + before + ' to ' + $('big').textContent);
+    if ($('big').textContent !== before || $('pause').textContent !== 'Resume') bad.push('pause did not hold the rest: ' + before + ' to ' + $('big').textContent);
     tap('extra');
     if ($('big').textContent === before) bad.push('adding time while paused did not show');
     tap('pause');
@@ -234,7 +236,100 @@ function walk(date, number, opts) {
   await browser.sleep(2500);
   const own = await browser.evaluate("({ state: document.getElementById('planState').textContent, title: document.querySelector('#sessions h3').textContent, injected: Boolean(document.querySelector('#sessions h3 b')) })");
   if (!own.state.includes('your own plan') || own.title !== 'My <b>day</b>' || own.injected) problems.push('own plan did not load safely: ' + JSON.stringify(own));
-  console.log('features checked: swaps, history, timed wait, own plan, pause, count-in, mute, side switch');
+  const hands = await browser.evaluate(`(async () => {
+    const bad = [], $ = (id) => document.getElementById(id), tap = (id) => $(id).click();
+    const pass = (s) => { window.__skew += s * 1000; window.__ticks.forEach((f) => f()); };
+    const say = (w) => { window.__skew += 1000; window.guideVoice(w); };
+    const one = { title: 'Planks', steps: [{ ex: 'sideplank', type: 'hold', sets: 2, mode: 'range', lo: 15, hi: 30, perSide: true, rest: 45 }] };
+    const day = { weeks: 1, week: Array(7).fill(one) };
+    const real = PLAN.days; const d = Object.keys(real)[0]; const keep = real[d];
+    real[d] = [Object.assign({ strength: true, time: '18:00', minutes: 5, detail: '' }, one)];
+    const open = () => { $('date').value = d; $('date').dispatchEvent(new Event('change')); document.querySelector('button.go').click(); };
+    open();
+    // one tap, then nothing else until the session is over
+    tap('main');
+    for (let i = 0; i < 400 && $('title').textContent !== 'Session done'; i++) pass(1);
+    if ($('title').textContent !== 'Session done') bad.push('side planks did not finish themselves: ' + $('title').textContent + ' / ' + $('main').textContent);
+    const h = JSON.parse(localStorage.getItem('guide-history')).pop();
+    if (h.done !== 4 || h.of !== 4) bad.push('hands-free history: ' + JSON.stringify(h));
+    if (!window.__said.includes('Switch sides.') || !window.__said.some((t) => t.startsWith('Side plank, Left side.'))) bad.push('spoken names: ' + window.__said.slice(-6).join(' | '));
+    tap('main'); open();
+    window.__voice.length = 0;
+    say('start'); if ($('main').textContent !== 'Start hold') bad.push('voice worked while switched off');
+    tap('voice'); if (window.__voice.join() !== 'true') bad.push('voice was not switched on');
+    say('start'); pass(3.2); pass(8); say('pause'); pass(20); if ($('big').textContent !== '9') bad.push('voice pause: ' + $('big').textContent);
+    say('resume'); say('stop'); if (!$('say').textContent.startsWith('Held ')) bad.push('voice stop: ' + $('say').textContent);
+    say('next'); if (!$('sub').textContent.includes('Right side')) bad.push('voice next: ' + $('sub').textContent);
+    tap('quit'); tap('quit');
+    if (window.__voice[window.__voice.length - 1] !== false) bad.push('voice still on after leaving');
+    real[d] = keep; localStorage.removeItem('guide-history');
+    const s = JSON.parse(localStorage.getItem('guide-settings')); s.voice = 0; localStorage.setItem('guide-settings', JSON.stringify(s));
+    return bad;
+  })()`);
+  problems.push(...hands);
+  // carry on after a kill, moves that hurt, how it felt, backup and the expiry warning
+  const move = (ex, reps, sets) => ({ ex, type: 'reps', reps, sets, rest: 30 });
+  const testDay = { title: 'Keep', steps: [move('pushup', '8', 2), move('row', '10', 1), move('squat', '12', 1)] };
+  await browser.evaluate(`localStorage.clear(); localStorage.setItem('guide-plan', ${JSON.stringify(JSON.stringify({ weeks: 2, week: Array(7).fill(testDay) }))}); location.reload()`);
+  await browser.sleep(4000);
+  problems.push(...await browser.evaluate(`(() => {
+    const bad = [], $ = (id) => document.getElementById(id), named = (t) => [...document.querySelectorAll('button')].find((b) => b.textContent === t);
+    document.querySelector('button.go').click(); $('main').click();   // one set done, now resting
+    window.__left = $('title').textContent;
+    return window.__left === 'Rest' ? [] : ['expected a rest: ' + window.__left];
+  })()`));
+  await browser.evaluate('location.reload()');
+  await browser.sleep(4000);
+  problems.push(...await browser.evaluate(`(() => {
+    const bad = [], $ = (id) => document.getElementById(id), named = (t) => [...document.querySelectorAll('button')].find((b) => b.textContent === t);
+    const rows = () => [...document.querySelectorAll('#sessions .moves li')].map((li) => li.textContent).join(' | ');
+    if (!named('Carry on')) return ['nothing offered to carry on'];
+    named('Carry on').click();
+    if ($('title').textContent !== 'Rest' || document.querySelectorAll('#progress i.done, #progress i.now').length < 1) bad.push('did not carry on at the rest: ' + $('title').textContent);
+    $('main').click(); $('main').click();   // second push-up set, then the rest after it
+    if (!named('Easy')) bad.push('no rating after the last set');
+    else { named('Easy').click(); named('Hard').click(); named('Easy').click(); }
+    $('main').click();   // row
+    if (!named('That hurts')) bad.push('no That hurts button'); else named('That hurts').click();
+    if ($('title').textContent === 'Band row' || !/squat/i.test($('title').textContent)) bad.push('a move with no easier form was not left out: ' + $('title').textContent);
+    named('That hurts').click();   // squat has nothing easier than itself
+    if ($('title').textContent !== 'Session done') bad.push('did not finish after leaving out the last move: ' + $('title').textContent);
+    $('main').click();
+    if (!/2 sets of 9/.test(rows())) bad.push('easy did not raise the target by one rep: ' + rows());
+    if ((rows().match(/left out, it hurt/g) || []).length !== 2) bad.push('hurt moves still planned: ' + rows());
+    if (named('Carry on')) bad.push('a finished session is still offered');
+    const saved = KEEP.backup();
+    localStorage.clear(); KEEP.restore(saved);
+    const once = KEEP.backup(); localStorage.clear(); KEEP.restore(once);
+    const history = (t) => JSON.stringify(JSON.parse(t).data['guide-history']);
+    if (KEEP.backup() !== once || history(once) !== history(saved) || !localStorage.getItem('guide-history') || KEEP.avoided().row !== 'skip') bad.push('backup did not round-trip');
+    for (const junk of ['{}', 'nonsense', '{"app":"muscle-lamp","data":{"guide-history":5}}']) { let ok = false; try { KEEP.restore(junk); ok = true; } catch (e) {} if (ok) bad.push('restore accepted ' + junk); }
+    named('Put back moves that hurt').click();
+    if (/left out/.test(rows())) bad.push('put back did not work: ' + rows());
+    if (!$('expiry').textContent.includes('stops opening')) bad.push('no expiry warning: ' + $('expiry').textContent);
+    localStorage.clear();
+    return bad;
+  })()`));
+  // the workout controls fit one screen and are big enough to hit
+  const fit = await browser.evaluate(`(() => {
+    const bad = [], $ = (id) => document.getElementById(id);
+    let shots = 0;
+    for (const d of Object.keys(PLAN.days).slice(0, 7)) {
+      $('date').value = d; $('date').dispatchEvent(new Event('change'));
+      if (!document.querySelector('button.go')) continue;
+      document.querySelector('button.go').click();
+      for (let i = 0; i < 2; i++, shots++) {
+        const top = document.querySelector('.actions').getBoundingClientRect().top;
+        for (const id of ['title', 'stageBox', 'big', 'unit', 'say']) { const r = $(id).getBoundingClientRect(); if ($(id).offsetParent && r.height && r.bottom > top + 1) bad.push(d + ' ' + $('title').textContent + ': ' + id + ' is under the buttons by ' + Math.round(r.bottom - top)); }
+        for (const b of document.querySelectorAll('#run button')) { const r = b.getBoundingClientRect(); if (b.offsetParent && r.height < 44) bad.push(b.textContent + ' is ' + Math.round(r.height) + ' px high'); }
+        $('main').click();
+      }
+      $('quit').click(); $('quit').click();
+    }
+    return [...new Set(bad)].concat(shots ? [] : ['no screens measured']);
+  })()`);
+  problems.push(...fit);
+  console.log('features checked: swaps, history, timed wait, own plan, pause, count-in, mute, side switch, hands-free holds, voice words, spoken names, carry on, that hurts, rating, backup, expiry, one-screen fit');
 
   console.log(`end-of-rest and hold signals fired: ${buzzes}`);
   if (buzzes < rests) problems.push('fewer signals than rests');

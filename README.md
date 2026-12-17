@@ -20,6 +20,19 @@ python3 -m http.server 4392 --directory web
 
 Then open <http://localhost:4392/>. The iPhone app is in [ios/](ios/README.md).
 
+## Hands-free
+
+- Holds with a target finish by themselves, and the rest before a hold runs straight into it. A side plank needs one tap.
+- In the iPhone app, tap **Voice off** to turn voice on, then say **start**, **stop**, **done**, **next**, **pause** or **resume**. Speech is recognised on the phone and the app keeps no recording. It asks for the microphone and speech recognition the first time. Recognition is unreliable: in one test with a computer voice it caught 12 of 21 words. Nothing you say can end a session, and holds with a target need no voice.
+
+## Made for interruptions
+
+- Close the app mid-session and it offers to carry on, for three hours.
+- **That hurts** swaps to an easier move, or leaves the move out, until you put it back. It is not medical advice.
+- **Easy, Right, Hard** after an exercise moves its next target by one rep or five seconds.
+- **Backup** saves your plan, history and settings to one file, and restores it.
+- In the iPhone app, music keeps playing, and you are told when a free install is about to stop opening.
+
 ## What you need
 
 - **In a browser:** a recent Safari or Chrome, and a connection.
@@ -31,6 +44,7 @@ Your plan, history and settings are stored on your device and nowhere else. To r
 
 ## Troubleshooting
 
+- **Voice does nothing:** allow Microphone and Speech Recognition for Muscle Lamp in iPhone Settings. It will not hear you well over loud music.
 - **No sound:** sounds start after your first tap. Check the volume and the ring/silent switch.
 - **Old version after an update:** reload the page.
 

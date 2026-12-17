@@ -71,6 +71,14 @@ enum GuideWebConfig {
         // Persistent store, so the guide's localStorage settings survive a relaunch.
         configuration.websiteDataStore = .default()
         configuration.userContentController.add(GuideHaptics(), name: "haptic")
+        let voice = GuideVoice()
+        configuration.userContentController.add(voice, name: "voice")
+        configuration.userContentController.add(voice, name: "say")
+        configuration.userContentController.add(GuideShare(), name: "share")
+        if let expires = GuideExpiry.date {
+            let script = "window.GUIDE_EXPIRES = \(Int(expires.timeIntervalSince1970 * 1000));"
+            configuration.userContentController.addUserScript(WKUserScript(source: script, injectionTime: .atDocumentStart, forMainFrameOnly: true))
+        }
         configuration.setURLSchemeHandler(GuideSchemeHandler(root: root), forURLScheme: scheme)
         return configuration
     }

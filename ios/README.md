@@ -39,7 +39,7 @@ Or from a terminal, run `SIM_NAME="iPhone 17" scripts/verify.sh` to build, test,
 
 ## Install on your iPhone with a free Apple ID
 
-Quickest: do Xcode setup steps 1 to 3 above, plug in the phone, turn on Developer Mode, and run `scripts/install.sh`. It does not write your team into the project. Or by hand:
+Quickest: do Xcode setup steps 1 to 3 above, plug in the phone, turn on Developer Mode, and run `scripts/install.sh`. It does not write your team into the project. With two iPhones paired, choose one: `PHONE="iPhone 14 Pro Max" scripts/install.sh`. Or by hand:
 
 1. Connect the iPhone by cable and trust the Mac when asked.
 2. On the iPhone, turn on Developer Mode (Settings, Privacy and Security, Developer Mode) and restart when asked.
